@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HANOVIA 2.0 — Clinical Skincare, Haircare & Independent Distributor Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['Figtree', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Figtree', system-ui, sans-serif; }
+    .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+    .hnv-grad { background: linear-gradient(135deg, #ff3d77 0%, #ff8a3d 100%); }
+    .hnv-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .hnv-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(15,18,34,.18); }
+  </style>
+</head>
+<body class="bg-[#f6f4f8] text-[#0f1222] dark:bg-[#0b0d18] dark:text-slate-100 min-h-screen antialiased pb-20 md:pb-0">
+  <div class="bg-[#0f1222] text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium">
+    <span class="text-[#ff9f1c] font-bold">BUY 5 GET 1 FREE</span> on ALL 16 Products &amp; Care Kits (Same SKU • No Max Cap) &nbsp;•&nbsp;
+    <span class="text-emerald-400 font-bold">FREE Shipping ≥ ₹4,999</span> &nbsp;•&nbsp;
+    COD ₹150 Advance <span class="underline">Deducted (₹0 Extra Fee)</span>
+  </div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#0b0d18]/90 border-b border-black/10 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#/" class="flex items-center gap-2.5 shrink-0">
+        <img src="./hanovia-logo.png" alt="Hanovia" class="h-9 w-9 rounded-xl object-contain bg-[#0f1222] p-1" onerror="this.style.display='none'" />
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight block leading-none">HANOVIA</span>
+          <span class="text-[10px] font-semibold tracking-widest uppercase text-[#ff9f1c]">Clinical Luxury 2.0</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+        <a href="#/" class="hover:text-[#ff3d77] transition">Home</a>
+        <a href="#/shop" class="hover:text-[#ff3d77] transition">Shop All 16</a>
+        <a href="#/distributor" class="hover:text-[#ff3d77] transition">Distributor</a>
+        <a href="#/track" class="hover:text-[#ff3d77] transition">Track Order</a>
+        <a href="#/support" class="hover:text-[#ff3d77] transition">Support</a>
+        <a href="#/admin" class="hover:text-[#ff3d77] transition">Admin RBAC</a>
+        <a href="#/test-area" class="rounded-full bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 px-3 py-1 text-xs font-bold hover:brightness-95">Test Area</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div id="header-user-badge" class="hidden sm:block"></div>
+        <button id="theme-toggle" title="Toggle Dark Mode" class="w-9 h-9 rounded-xl border border-black/10 dark:border-white/15 flex items-center justify-center text-sm hover:bg-black/5 dark:hover:bg-white/10">🌙</button>
+        <a href="#/account" class="px-3 py-2 rounded-xl border border-black/10 dark:border-white/15 text-xs font-bold hover:bg-black/5 dark:hover:bg-white/10">Account</a>
+        <button id="cart-open-btn" class="relative hnv-grad text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+          <span>Bag</span>
+          <span id="cart-count-pill" class="bg-white text-[#0f1222] rounded-full px-1.5 py-0.5 text-[10px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="min-h-[75vh]"></main>
+
+  <footer class="mt-16 border-t border-black/10 dark:border-white/10 bg-[#0f1222] text-slate-300 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <img src="./hanovia-logo.png" alt="Hanovia" class="h-8 w-8 rounded-lg object-contain bg-white/10 p-1" onerror="this.style.display='none'" />
+          <span class="font-display text-white font-extrabold text-lg">HANOVIA 2.0</span>
+        </div>
+        <p class="mt-3 text-slate-400 leading-relaxed">
+          Dermatologically inspired skincare &amp; botanical haircare engineered for Indian skin &amp; climate. Official WhatsApp-confirmed checkout &amp; independent distributor ecosystem.
+        </p>
+      </div>
+      <div>
+        <p class="font-bold text-white uppercase tracking-wider mb-3">Shop &amp; Portals</p>
+        <ul class="space-y-2">
+          <li><a href="#/shop" class="hover:text-[#ff9f1c]">All 16 Products &amp; Kits</a></li>
+          <li><a href="#/distributor" class="hover:text-[#ff9f1c]">Independent Distributor Portal</a></li>
+          <li><a href="#/track" class="hover:text-[#ff9f1c]">Honest Order Tracking</a></li>
+          <li><a href="#/admin" class="hover:text-[#ff9f1c]">7-Role RBAC Admin Console</a></li>
+          <li><a href="#/test-area" class="text-[#ff9f1c] font-bold">Whole Interactive Test Area</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-white uppercase tracking-wider mb-3">Official Policies</p>
+        <ul class="space-y-2">
+          <li><a href="#/policies/shipping-policy" class="hover:text-white">Shipping &amp; COD ₹150 Policy</a></li>
+          <li><a href="#/policies/distributor-policy" class="hover:text-white">Distributor &amp; 10-Day Cooldown</a></li>
+          <li><a href="#/policies/refund-and-cancellation-policy" class="hover:text-white">Refund &amp; Cancellation</a></li>
+          <li><a href="#/policies/privacy-policy" class="hover:text-white">Privacy &amp; Terms</a></li>
+          <li><a href="#/policies/grievance-redressal" class="hover:text-white">Grievance Redressal (48h SLA)</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold text-white uppercase tracking-wider mb-3">Customer Care</p>
+        <p>WhatsApp: <a href="https://wa.me/918690224124" target="_blank" class="text-emerald-400 font-bold hover:underline">+91 86902 24124</a></p>
+        <p class="mt-1">Email: <a href="mailto:hanovia.official2406@gmail.com" class="hover:underline">hanovia.official2406@gmail.com</a></p>
+        <p class="mt-1 text-slate-400">Mon–Sat, 10:00 AM – 6:00 PM IST</p>
+        <p class="mt-3 text-[11px] text-amber-300">Supabase Mugdha Namespace: <code>hnv2_*</code></p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#14172a]/95 backdrop-blur border-t border-black/10 dark:border-white/10 grid grid-cols-5 text-[10px] font-bold text-center py-2">
+    <a href="#/" class="py-1">Home</a>
+    <a href="#/shop" class="py-1">Shop</a>
+    <a href="#/distributor" class="py-1">Dist</a>
+    <a href="#/admin" class="py-1">Admin</a>
+    <a href="#/test-area" class="py-1 text-[#ff3d77]">Test Area</a>
+  </nav>
+
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-[#14172a] shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
+        <h2 class="font-display font-bold text-lg">Your Hanovia Bag</h2>
+        <button id="cart-close-btn" class="w-8 h-8 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 font-bold">✕</button>
+      </div>
+      <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="cart-drawer-footer" class="p-4 border-t border-black/10 dark:border-white/10 space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden rounded-2xl bg-[#0f1222] text-white px-4 py-3 text-xs font-bold shadow-xl border border-white/10"></div>
+
+  <script type="module">
+    const WHATSAPP_NUMBER = '918690224124';
+    const FREE_SHIPPING_THRESHOLD = 4999;
+    const COD_ADVANCE = 150;
+    const MONTHLY_INCOME_THRESHOLD = 20000;
+    const COOLDOWN_DAYS = 10;
+
+    const DP_BY_SKU = {
+      'HNV-SUN-001': 533, 'HNV-SUN-002': 407, 'HNV-SKN-003': 707, 'HNV-SKN-004': 676,
+      'HNV-SKN-005': 676, 'HNV-HAR-006': 757, 'HNV-SKN-007': 839, 'HNV-SKN-008': 347,
+      'HNV-SKN-009': 347, 'HNV-HAR-010': 403, 'HNV-HAR-011': 403, 'HNV-HAR-012': 457,
+      'HNV-KIT-013': 2023.2, 'HNV-KIT-014': 2617.8, 'HNV-KIT-015': 1431, 'HNV-KIT-016': 2301.6
+    };
+
+    const ADMIN_ROLES = ['super_admin','order_manager','inventory_manager','distributor_manager','finance_manager','content_manager','customer_support'];
+    const PERMS = {
+      'dashboard:view': ADMIN_ROLES,
+      'orders:read': ['super_admin','order_manager','finance_manager','customer_support','distributor_manager'],
+      'orders:update': ['super_admin','order_manager'],
+      'inventory:read': ['super_admin','inventory_manager','order_manager','content_manager'],
+      'inventory:update': ['super_admin','inventory_manager'],
+      'distributors:read': ['super_admin','distributor_manager','finance_manager','customer_support'],
+      'distributors:approve': ['super_admin','distributor_manager'],
+      'finance:read': ['super_admin','finance_manager'],
+      'content:write': ['super_admin','content_manager'],
+      'support:read': ['super_admin','customer_support','order_manager','distributor_manager'],
+      'support:update': ['super_admin','customer_support'],
+      'audit:read': ['super_admin','finance_manager']
+    };
+
+    const SEED_USERS = [
+      { id: 'usr-cust-1', email: 'customer@staging.hanovia.test', pass: 'Demo@1234', fullName: 'Ananya Verma', mobile: '9876501122', role: 'customer', distributorCode: null, sponsorCode: null },
+      { id: 'usr-dist-1', email: 'distributor@staging.hanovia.test', pass: 'Demo@1234', fullName: 'Rohit Mehta', mobile: '9876502233', role: 'distributor_approved', distributorCode: 'HAN000021', sponsorCode: null },
+      { id: 'usr-dist-pending', email: 'pending.dist@staging.hanovia.test', pass: 'Demo@1234', fullName: 'Kiran Joshi', mobile: '9876503344', role: 'distributor_pending', distributorCode: null, sponsorCode: 'HAN000021' },
+      { id: 'adm-super', email: 'superadmin@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Super Admin', mobile: '9876509001', role: 'super_admin', distributorCode: null },
+      { id: 'adm-orders', email: 'orders@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Order Manager', mobile: '9876509002', role: 'order_manager', distributorCode: null },
+      { id: 'adm-inv', email: 'inventory@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Inventory Manager', mobile: '9876509003', role: 'inventory_manager', distributorCode: null },
+      { id: 'adm-dist', email: 'distmgr@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Distributor Manager', mobile: '9876509004', role: 'distributor_manager', distributorCode: null },
+      { id: 'adm-fin', email: 'finance@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Finance Manager', mobile: '9876509005', role: 'finance_manager', distributorCode: null },
+      { id: 'adm-content', email: 'content@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Content Manager', mobile: '9876509006', role: 'content_manager', distributorCode: null },
+      { id: 'adm-support', email: 'support@staging.hanovia.test', pass: 'Admin@1234', fullName: 'Customer Support', mobile: '9876509007', role: 'customer_support', distributorCode: null }
+    ];
+
+    const POLICIES = {
+      'shipping-policy': { title: 'Shipping & COD ₹150 Policy', body: 'Orders with a subtotal of ₹4,999 or more qualify automatically for FREE Pan-India shipping (both Prepaid and COD). Below ₹4,999, transparent zone-based Indian PIN shipping (₹79–₹110) applies. For Cash on Delivery, a ₹150 advance is paid via WhatsApp before dispatch and is 100% DEDUCTED from your order total with ZERO extra COD fare.' },
+      'distributor-policy': { title: 'Independent Distributor & 10-Day Cooldown Policy', body: 'Open registration with optional Sponsor Code. Applications remain Under Process (2–3 business days) and login is locked until approved. If rejected, the exact reason is sent and re-application is locked for 10 days. Approved distributors receive uniform 40% DP, stackable Buy 5 Get 1 Free on all 16 products & kits (no cap), Personal & Direct-to-Customer ordering, and 10% Monthly Income when eligible monthly sales reach ₹20,000 (shipping excluded; COD counted on delivery), plus Tier 1 (₹3L) and Tier 2 (₹5L) bonus tiers.' },
+      'refund-and-cancellation-policy': { title: 'Refund & Cancellation Policy', body: 'Cancel before dispatch via WhatsApp (+91 86902 24124). For damaged or wrong items, share an unboxing video within 48 hours of delivery for a free replacement or refund.' },
+      'privacy-policy': { title: 'Privacy & Terms', body: 'All orders are confirmed via official WhatsApp (+91 86902 24124) with zero online card collection. Supabase integration isolates all Hanovia 2.0 tables under the strict hnv2_ prefix.' },
+      'grievance-redressal': { title: 'Grievance Redressal (48h SLA)', body: 'Contact hanovia.official2406@gmail.com, WhatsApp +91 86902 24124 (Mon–Sat, 10 AM–6 PM IST), or submit a tracked ticket on our Support page for a 48-hour SLA response.' }
+    };
+
+    const roundMoney = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    const hasPerm = (user, perm) => Boolean(user && (PERMS[perm] || []).includes(user.role));
+    const isApprovedDist = (user) => Boolean(user && user.role === 'distributor_approved');
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+    let CATALOG = [];
+    let TESTIMONIALS = [];
+    let STATE = loadState();
+    let LAST_ORDER = null;
+    let ADMIN_TAB = 'orders';
+
+    function defaultState() {
+      const inv = {};
+      Object.keys(DP_BY_SKU).forEach((sku) => { inv[sku] = 150; });
+      return {
+        currentUserId: null,
+        cart: [],
+        users: JSON.parse(JSON.stringify(SEED_USERS)),
+        inventory: inv,
+        orders: [],
+        applications: [
+          {
+            id: 'app-seed-1', applicantName: 'Kiran Joshi', email: 'pending.dist@staging.hanovia.test',
+            mobile: '9876503344', city: 'Jaipur', state: 'Rajasthan', pincode: '302001', address: '18 MI Road',
+            sponsorCode: 'HAN000021', status: 'under_process', rejectionReason: null, reapplyEligibleAt: null,
+            createdAt: new Date().toISOString()
+          }
+        ],
+        tickets: [],
+        reviews: [],
+        auditLogs: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('hnv2_live_state_v1');
+        if (raw) return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {}
+      return defaultState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem('hnv2_live_state_v1', JSON.stringify(STATE)); } catch {}
+      updateHeader();
+    }
+
+    function getCurrentUser() { return STATE.users.find((u) => u.id === STATE.currentUserId) || null; }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function addAudit(action, entityType, entityId, details = {}) {
+      const u = getCurrentUser();
+      STATE.auditLogs.unshift({
+        id: 'aud-' + Date.now(), actorEmail: u ? u.email : 'system', actorRole: u ? u.role : 'guest',
+        action, entityType, entityId, details, createdAt: new Date().toISOString()
+      });
+    }
+
+    function validatePin(pin) {
+      const clean = String(pin || '').trim();
+      if (!/^[1-9][0-9]{5}$/.test(clean)) return { valid: false, error: 'Enter a valid 6-digit Indian PIN code.' };
+      const z = {
+        '1': { region: 'North (Delhi NCR / Punjab / Haryana)', rate: 79, days: '3–5 business days' },
+        '2': { region: 'North (UP / Uttarakhand)', rate: 85, days: '4–6 business days' },
+        '3': { region: 'West (Rajasthan / Gujarat)', rate: 85, days: '4–6 business days' },
+        '4': { region: 'West (Maharashtra / MP / Goa)', rate: 89, days: '4–6 business days' },
+        '5': { region: 'South (Telangana / AP / Karnataka)', rate: 95, days: '4–6 business days' },
+        '6': { region: 'South (Tamil Nadu / Kerala)', rate: 99, days: '5–7 business days' },
+        '7': { region: 'East & Northeast', rate: 99, days: '5–7 business days' },
+        '8': { region: 'East (Bihar / Jharkhand)', rate: 95, days: '5–7 business days' },
+        '9': { region: 'Special / APS Zone', rate: 110, days: '6–8 business days' }
+      };
+      return { valid: true, pincode: clean, ...z[clean[0]] };
+    }
+
+    function calcQuote(items, pin, paymentMethod, user = getCurrentUser()) {
+      const isDist = isApprovedDist(user);
+      const pricingTier = isDist ? 'DP' : 'MRP';
+      let subtotal = 0, totalFreeQty = 0, totalPromoValue = 0;
+      const lines = [];
+      for (const it of items) {
+        const prod = CATALOG.find((p) => p.sku === it.sku);
+        if (!prod) return { error: `Unknown SKU ${it.sku}` };
+        const qty = Math.max(1, parseInt(it.qty, 10) || 1);
+        const unitPrice = isDist ? DP_BY_SKU[prod.sku] : prod.mrp;
+        const freeQty = Math.floor(qty / 5);
+        const lineTotal = roundMoney(unitPrice * qty);
+        const freeValue = roundMoney(unitPrice * freeQty);
+        subtotal = roundMoney(subtotal + lineTotal);
+        totalFreeQty += freeQty;
+        totalPromoValue = roundMoney(totalPromoValue + freeValue);
+        lines.push({ ...prod, unitPrice, paidQty: qty, freeQty, totalDispatchQty: qty + freeQty, lineTotal, freeValue });
+      }
+      let pinInfo = null, shippingFee = 0, shippingPending = true;
+      if (pin && String(pin).trim()) {
+        pinInfo = validatePin(pin);
+        if (!pinInfo.valid) return { error: pinInfo.error };
+        shippingPending = false;
+        shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : pinInfo.rate;
+      }
+      const isCod = paymentMethod === 'whatsapp_cod_150';
+      const totalPayable = roundMoney(subtotal + shippingFee);
+      const codAdvanceDeducted = isCod ? Math.min(COD_ADVANCE, totalPayable) : 0;
+      const payableNowViaWhatsapp = isCod ? codAdvanceDeducted : totalPayable;
+      const dueOnDelivery = isCod ? roundMoney(totalPayable - codAdvanceDeducted) : 0;
+      return {
+        pricingTier, lines, subtotal, totalFreeQty, totalPromoValue,
+        shippingPending, pinInfo, shippingFee,
+        remainingForFreeShipping: Math.max(0, roundMoney(FREE_SHIPPING_THRESHOLD - subtotal)),
+        codAdvanceDeducted, totalPayable, payableNowViaWhatsapp, dueOnDelivery, paymentMethod
+      };
+    }
+
+    function buildWhatsAppUrl(order) {
+      const itemLines = order.items.map((it, i) =>
+        `${i+1}. ${it.name} (${it.sku}) x ${it.paidQty}${it.freeQty > 0 ? ` + ${it.freeQty} FREE (Buy 5 Get 1)` : ''} = ₹${it.lineTotal.toLocaleString('en-IN')}`
+      ).join('\n');
+      const payLine = order.paymentMethod === 'whatsapp_cod_150'
+        ? `Payment: COD (₹${order.codAdvanceDeducted} advance paid now — DEDUCTED from total, ₹0 extra COD fee | Due on Delivery: ₹${order.dueOnDelivery.toLocaleString('en-IN')})`
+        : `Payment: Prepaid (WhatsApp UPI / Bank) — ₹${order.totalPayable.toLocaleString('en-IN')}`;
+      const text = [
+        `*NEW HANOVIA ORDER — ${order.orderNumber}*`,
+        `Type: ${order.channel.replaceAll('_',' ').toUpperCase()} (${order.pricingTier} • Bill: ${order.billType})`,
+        ``, `*Items:*`, itemLines, ``,
+        `Subtotal: ₹${order.subtotal.toLocaleString('en-IN')}`,
+        `Shipping: ${order.shippingFee === 0 ? 'FREE (≥ ₹4,999)' : '₹' + order.shippingFee}`,
+        `*Grand Total: ₹${order.totalPayable.toLocaleString('en-IN')}*`,
+        payLine, ``,
+        `*Delivery:* ${order.recipientName} (${order.recipientMobile})`,
+        `${order.shippingAddress.addressLine1}, ${order.shippingAddress.city}, ${order.shippingAddress.state} - ${order.shippingAddress.pincode}`
+      ].join('\n');
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function calcDistributorIncome(distId) {
+      const mine = STATE.orders.filter((o) => o.distributorId === distId);
+      let monthlySales = 0, lifetimeSales = 0, margin = 0, personalCount = 0, custCount = 0;
+      for (const o of mine) {
+        if (o.channel === 'distributor_personal') personalCount++;
+        if (o.channel === 'distributor_for_customer') custCount++;
+        if (o.distributorMargin) margin = roundMoney(margin + o.distributorMargin);
+        const eligible = (o.paymentMethod === 'whatsapp_prepaid' && o.paymentStatus === 'confirmed_paid') ||
+                         (o.paymentMethod === 'whatsapp_cod_150' && o.status === 'delivered');
+        if (!eligible) continue;
+        lifetimeSales = roundMoney(lifetimeSales + o.subtotal);
+        monthlySales = roundMoney(monthlySales + o.subtotal);
+      }
+      const qualifies = monthlySales >= MONTHLY_INCOME_THRESHOLD;
+      return {
+        monthlySales, lifetimeSales, margin, personalCount, custCount, qualifies,
+        monthlyIncome: qualifies ? roundMoney(monthlySales * 0.1) : 0,
+        remainingFor20k: Math.max(0, roundMoney(MONTHLY_INCOME_THRESHOLD - monthlySales)),
+        tier1Pct: Math.min(100, Math.round((monthlySales / 300000) * 100)),
+        tier2Pct: Math.min(100, Math.round((monthlySales / 500000) * 100))
+      };
+    }
+
+    function addToCart(sku, qty = 1) {
+      const ex = STATE.cart.find((c) => c.sku === sku);
+      if (ex) ex.qty += qty;
+      else STATE.cart.push({ sku, qty });
+      saveState();
+      const prod = CATALOG.find((p) => p.sku === sku);
+      showToast(`Added ${prod?.name || sku} to bag`);
+      openCartDrawer();
+    }
+
+    function updateCartQty(sku, qty) {
+      if (qty <= 0) STATE.cart = STATE.cart.filter((c) => c.sku !== sku);
+      else { const ex = STATE.cart.find((c) => c.sku === sku); if (ex) ex.qty = qty; }
+      saveState(); renderCartDrawer();
+      if (location.hash.startsWith('#/checkout')) renderRoute();
+    }
+
+    function updateHeader() {
+      const total = STATE.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('cart-count-pill').textContent = total;
+      const u = getCurrentUser();
+      document.getElementById('header-user-badge').innerHTML = u
+        ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pink-100 dark:bg-pink-950 text-pink-800 dark:text-pink-300">${esc(u.fullName)} (${esc(u.role.replaceAll('_',' '))})</span>`
+        : `<span class="text-[11px] font-semibold text-slate-500">Guest (MRP)</span>`;
+    }
+
+    function openCartDrawer() { document.getElementById('cart-drawer').classList.remove('hidden'); renderCartDrawer(); }
+    function closeCartDrawer() { document.getElementById('cart-drawer').classList.add('hidden'); }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-drawer-body');
+      const foot = document.getElementById('cart-drawer-footer');
+      if (STATE.cart.length === 0) {
+        body.innerHTML = `<div class="py-16 text-center text-sm text-slate-500">Your bag is empty.<br/><a href="#/shop" onclick="document.getElementById('cart-drawer').classList.add('hidden')" class="inline-block mt-4 hnv-grad text-white font-bold px-5 py-2.5 rounded-full">Shop All 16 Products</a></div>`;
+        foot.innerHTML = ''; return;
+      }
+      const q = calcQuote(STATE.cart, '', 'whatsapp_prepaid');
+      body.innerHTML = q.lines.map((l) => `
+        <div class="flex gap-3 border-b border-black/10 dark:border-white/10 pb-3">
+          <img src="${l.primaryImage}" class="w-16 h-20 rounded-xl object-cover bg-slate-100 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-sm truncate">${esc(l.name)}</p>
+            <p class="text-xs text-slate-500">₹${l.unitPrice.toLocaleString('en-IN')} × ${l.paidQty} (${q.pricingTier})</p>
+            ${l.freeQty > 0 ? `<p class="text-[11px] font-bold text-emerald-600">+${l.freeQty} FREE (Buy 5 Get 1)</p>` : `<p class="text-[11px] text-amber-600">Add ${5 - (l.paidQty % 5)} more for +1 FREE</p>`}
+            <div class="mt-2 flex items-center gap-2">
+              <button data-dec="${l.sku}" class="w-6 h-6 rounded border text-xs font-bold">-</button>
+              <span class="text-xs font-bold">${l.paidQty}</span>
+              <button data-inc="${l.sku}" class="w-6 h-6 rounded border text-xs font-bold">+</button>
+              <button data-del="${l.sku}" class="ml-auto text-[11px] text-red-500">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const pct = Math.min(100, Math.round((q.subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      foot.innerHTML = `
+        <div class="rounded-xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-3 text-xs">
+          ${q.remainingForFreeShipping > 0 ? `Add <strong>₹${q.remainingForFreeShipping.toLocaleString('en-IN')}</strong> more for <strong>FREE Shipping (≥ ₹4,999)</strong>` : `<span class="text-emerald-600 font-bold">Unlocked FREE Pan-India Shipping!</span>`}
+          <div class="mt-1.5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full hnv-grad" style="width:${pct}%"></div></div>
+        </div>
+        <div class="flex justify-between font-bold text-base"><span>Subtotal (${q.pricingTier})</span><span>₹${q.subtotal.toLocaleString('en-IN')}</span></div>
+        <a href="#/checkout" id="go-checkout-btn" class="block w-full text-center hnv-grad text-white font-bold py-3.5 rounded-xl text-sm">Proceed to WhatsApp Checkout →</a>
+      `;
+      body.querySelectorAll('[data-dec]').forEach((b) => b.onclick = () => updateCartQty(b.dataset.dec, (STATE.cart.find(c=>c.sku===b.dataset.dec)?.qty||1)-1));
+      body.querySelectorAll('[data-inc]').forEach((b) => b.onclick = () => updateCartQty(b.dataset.inc, (STATE.cart.find(c=>c.sku===b.dataset.inc)?.qty||0)+1));
+      body.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => updateCartQty(b.dataset.del, 0));
+      document.getElementById('go-checkout-btn').onclick = () => closeCartDrawer();
+    }
+
+    function productCardHtml(p) {
+      const isDist = isApprovedDist(getCurrentUser());
+      const dp = isDist ? DP_BY_SKU[p.sku] : null;
+      return `
+        <div class="hnv-card rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] overflow-hidden flex flex-col">
+          <a href="#/product/${p.slug}" class="relative block aspect-[4/5] bg-[#f6f4f8] dark:bg-[#0b0d18] overflow-hidden">
+            <img src="${p.primaryImage}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 rounded-full bg-[#0f1222]/85 text-white px-2.5 py-1 text-[10px] font-bold">${esc(p.category)}</span>
+            <span class="absolute bottom-3 left-3 rounded-full bg-emerald-600/95 text-white px-2.5 py-0.5 text-[10px] font-bold">Buy 5 Get 1 Free</span>
+          </a>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-mono text-slate-500">${p.sku} • ${esc(p.netQty)}</p>
+              <a href="#/product/${p.slug}" class="font-display font-bold text-sm sm:text-base leading-snug hover:text-[#ff3d77] line-clamp-2 mt-0.5">${esc(p.name)}</a>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">${esc(p.tagline)}</p>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-2 border-t border-black/5 dark:border-white/5">
+              <div>
+                ${dp !== null
+                  ? `<p class="text-[11px] line-through text-slate-400">MRP ₹${p.mrp.toLocaleString('en-IN')}</p><p class="font-display font-extrabold text-lg text-emerald-600">₹${dp.toLocaleString('en-IN')} <span class="text-[10px]">DP</span></p>`
+                  : `<p class="font-display font-extrabold text-lg">₹${p.mrp.toLocaleString('en-IN')}</p><p class="text-[10px] text-slate-400">Inclusive of all taxes</p>`}
+              </div>
+              <button data-add="${p.sku}" class="hnv-grad text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:brightness-105">Add +</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindAddButtons(root) { root.querySelectorAll('[data-add]').forEach((btn) => { btn.onclick = () => addToCart(btn.dataset.add, 1); }); }
+
+    function renderHome(app) {
+      const singles = CATALOG.filter((p) => p.itemType === 'single').slice(0, 8);
+      const kits = CATALOG.filter((p) => p.itemType === 'kit');
+      app.innerHTML = `
+        <section class="relative overflow-hidden bg-[#0f1222] text-white">
+          <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-bold text-[#ff9f1c]">
+                ✨ Clinical Indian Skincare &amp; Botanical Haircare • 16 Authentic Formulations
+              </span>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] tracking-tight">
+                Dermatological Precision. <span class="text-transparent bg-clip-text hnv-grad">Real Results.</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+                From SPF 50 PA++++ Tinted &amp; Hybrid Sunscreens to PDRN Pink Collagen Cream and Complete Care Kits—order directly with official WhatsApp confirmation, Buy 5 Get 1 Free on every SKU &amp; Kit (no cap), Free Shipping ≥ ₹4,999, and ₹150 deductible COD advance.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#/shop" class="hnv-grad text-white font-bold px-6 py-3.5 rounded-full text-sm shadow-lg shadow-pink-500/25">Shop All 16 Products →</a>
+                <a href="#/distributor" class="rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 text-sm">Join as Distributor (40% DP)</a>
+                <a href="#/test-area" class="rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 font-bold px-5 py-3.5 text-sm">Open Test Area</a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              ${CATALOG.slice(0, 4).map((p) => `<a href="#/product/${p.slug}" class="rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-[#ff9f1c] transition"><img src="${p.primaryImage}" alt="${esc(p.name)}" class="w-full aspect-[4/5] object-cover" /></a>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 -mt-6 relative z-10">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${[
+              ['Buy 5 Get 1 Free', 'Applies to ALL 16 products & kits (same SKU, no limit)'],
+              ['FREE Shipping ≥ ₹4,999', 'Both Prepaid & COD Pan-India'],
+              ['COD ₹150 Deducted', 'Advance deducted from total — ₹0 extra COD fee'],
+              ['40% Distributor DP', 'Independent selling + 10% Monthly Income ≥ ₹20k']
+            ].map(([t, s]) => `<div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-4 shadow-sm"><p class="font-display font-bold text-sm text-[#ff3d77]">${t}</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${s}</p></div>`).join('')}
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 mt-14 space-y-6">
+          <div class="flex items-end justify-between">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-[#ff9f1c]">Bestselling Singles</p><h2 class="font-display text-2xl sm:text-3xl font-extrabold">Targeted Clinical Actives</h2></div>
+            <a href="#/shop" class="text-xs font-bold text-[#ff3d77] hover:underline">View All 16 →</a>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${singles.map(productCardHtml).join('')}</div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 mt-16 space-y-6">
+          <div><p class="text-xs font-bold uppercase tracking-widest text-emerald-600">Complete Regimens • Eligible for Buy 5 Get 1 Free</p><h2 class="font-display text-2xl sm:text-3xl font-extrabold">4 Signature Hanovia Care Kits</h2></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${kits.map(productCardHtml).join('')}</div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 mt-16 space-y-6">
+          <div><p class="text-xs font-bold uppercase tracking-widest text-[#ff9f1c]">Verified Community Feedback</p><h2 class="font-display text-2xl sm:text-3xl font-extrabold">Loved Across India</h2></div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${TESTIMONIALS.map((t) => `<div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-5 space-y-3"><p class="text-[#ff9f1c] text-sm">★★★★★</p><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">"${esc(t.quote || t.text || t.review)}"</p><p class="text-xs font-bold">${esc(t.name)} <span class="font-normal text-slate-400">• ${esc(t.city || t.location || '')}</span></p></div>`).join('')}
+          </div>
+        </section>
+      `;
+      bindAddButtons(app);
+    }
+
+    function renderShop(app) {
+      let cat = 'All', query = '', sort = 'featured';
+      const draw = () => {
+        let list = CATALOG.filter((p) => (cat === 'All' || p.category === cat) && (!query || p.name.toLowerCase().includes(query) || p.sku.toLowerCase().includes(query) || p.tagline.toLowerCase().includes(query)));
+        if (sort === 'asc') list = [...list].sort((a,b) => a.mrp - b.mrp);
+        if (sort === 'desc') list = [...list].sort((a,b) => b.mrp - a.mrp);
+        document.getElementById('shop-grid').innerHTML = list.map(productCardHtml).join('');
+        document.getElementById('shop-count').textContent = `${list.length} product(s)`;
+        bindAddButtons(document.getElementById('shop-grid'));
+      };
+      app.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-[#ff9f1c]">Authentic Catalog • Zero Placeholders</p><h1 class="font-display text-3xl font-extrabold">Shop All 16 Hanovia Products</h1></div>
+            <span id="shop-count" class="text-xs font-bold text-slate-500"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap gap-2">${['All','Sun','Skin','Hair','Kits'].map((c) => `<button data-cat="${c}" class="px-4 py-2 rounded-full text-xs font-bold border ${c==='All'?'bg-[#0f1222] text-white':'bg-white dark:bg-[#14172a] border-black/15 dark:border-white/15'}">${c}</button>`).join('')}</div>
+            <input id="shop-search" placeholder="Search serums, SPF, kits..." class="ml-auto rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#14172a] px-3.5 py-2 text-xs w-56" />
+            <select id="shop-sort" class="rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#14172a] px-3 py-2 text-xs"><option value="featured">Featured</option><option value="asc">Price: Low to High</option><option value="desc">Price: High to Low</option></select>
+          </div>
+          <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+        </div>
+      `;
+      document.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => {
+        cat = b.dataset.cat;
+        document.querySelectorAll('[data-cat]').forEach((x) => x.className = `px-4 py-2 rounded-full text-xs font-bold border ${x.dataset.cat===cat?'bg-[#0f1222] text-white':'bg-white dark:bg-[#14172a] border-black/15 dark:border-white/15'}`);
+        draw();
+      });
+      document.getElementById('shop-search').oninput = (e) => { query = e.target.value.trim().toLowerCase(); draw(); };
+      document.getElementById('shop-sort').onchange = (e) => { sort = e.target.value; draw(); };
+      draw();
+    }
+
+    function renderProduct(app, slug) {
+      const key = decodeURIComponent(slug || '').toLowerCase();
+      const p = CATALOG.find((x) => x.slug.toLowerCase() === key || x.sku.toLowerCase() === key || (key === 'acne care' && x.sku === 'HNV-SKN-004'));
+      if (!p) { app.innerHTML = `<div class="max-w-xl mx-auto px-4 py-20 text-center"><h1 class="font-display text-2xl font-bold">Product Not Found</h1><a href="#/shop" class="inline-block mt-4 hnv-grad text-white px-5 py-2.5 rounded-full text-xs font-bold">Back to Shop</a></div>`; return; }
+      const isDist = isApprovedDist(getCurrentUser());
+      const dp = isDist ? DP_BY_SKU[p.sku] : null;
+      let mode = 'studio', idx = 0, qty = 1;
+      const drawGallery = () => {
+        const imgs = mode === 'original' && p.originalImages.length ? p.originalImages : p.generatedImages;
+        if (idx >= imgs.length) idx = 0;
+        document.getElementById('pdp-main-img').src = imgs[idx] || p.primaryImage;
+        document.getElementById('pdp-thumbs').innerHTML = imgs.map((u, i) => `<button data-t="${i}" class="w-16 h-20 rounded-xl overflow-hidden border-2 ${i===idx?'border-[#ff3d77]':'border-transparent opacity-70'}"><img src="${u}" class="w-full h-full object-cover" /></button>`).join('');
+        document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { idx = Number(b.dataset.t); drawGallery(); });
+      };
+      app.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex gap-2">
+              <button id="gal-studio" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0f1222] text-white">Studio Gallery (${p.generatedImages.length})</button>
+              ${p.originalImages.length ? `<button id="gal-orig" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-black/15 dark:border-white/15">Original Packaging (${p.originalImages.length})</button>` : ''}
+            </div>
+            <div class="rounded-3xl overflow-hidden bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 aspect-[4/5]"><img id="pdp-main-img" src="${p.primaryImage}" class="w-full h-full object-cover" /></div>
+            <div id="pdp-thumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <div><p class="text-xs font-mono text-slate-500">${p.sku} • ${esc(p.category)} • ${esc(p.netQty)} • Stock: ${STATE.inventory[p.sku] ?? 150}</p><h1 class="font-display text-3xl font-extrabold mt-1">${esc(p.name)}</h1><p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${esc(p.tagline)}</p></div>
+            <div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-4">
+              ${dp !== null ? `<p class="text-xs line-through text-slate-400">MRP ₹${p.mrp.toLocaleString('en-IN')}</p><p class="font-display text-3xl font-extrabold text-emerald-600">₹${dp.toLocaleString('en-IN')} <span class="text-sm">Distributor Price (40% DP)</span></p>` : `<p class="font-display text-3xl font-extrabold">₹${p.mrp.toLocaleString('en-IN')} <span class="text-xs font-normal text-slate-400">MRP incl. all taxes</span></p>`}
+              <p class="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">🎁 Buy 5 Get 1 Free applies automatically to this ${p.itemType === 'kit' ? 'Care Kit' : 'Product'} (No Max Cap)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center border border-black/15 dark:border-white/15 rounded-xl bg-white dark:bg-[#14172a]"><button id="q-dec" class="px-3.5 py-2.5 font-bold">-</button><span id="q-val" class="px-3 font-bold text-sm">1</span><button id="q-inc" class="px-3.5 py-2.5 font-bold">+</button></div>
+              <button id="q-b5g1" class="rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-3.5 py-2.5 text-xs font-bold">Select 5 (+1 FREE)</button>
+              <button id="pdp-add" class="flex-1 hnv-grad text-white font-bold py-3 px-6 rounded-xl text-sm">Add to Bag</button>
+            </div>
+            <div class="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-4 space-y-2 text-xs">
+              <p class="font-bold">Check Indian PIN Delivery &amp; Shipping</p>
+              <div class="flex gap-2"><input id="pdp-pin" maxlength="6" placeholder="e.g. 110001" class="flex-1 rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3 py-2 font-mono" /><button id="pdp-pin-btn" class="rounded-xl bg-[#0f1222] dark:bg-white text-white dark:text-[#0f1222] px-4 py-2 font-bold">Check</button></div>
+              <p id="pdp-pin-out" class="text-slate-500"></p>
+            </div>
+            <div class="space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              ${p.description ? `<div><p class="font-bold text-sm text-[#0f1222] dark:text-white mb-1">About</p><p>${esc(p.description)}</p></div>` : ''}
+              ${p.ingredients ? `<div><p class="font-bold text-sm text-[#0f1222] dark:text-white mb-1">Key Ingredients</p><p>${esc(p.ingredients)}</p></div>` : ''}
+              ${p.howToUse ? `<div><p class="font-bold text-sm text-[#0f1222] dark:text-white mb-1">How To Use</p><p>${esc(p.howToUse)}</p></div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      drawGallery();
+      document.getElementById('gal-studio').onclick = () => { mode = 'studio'; idx = 0; drawGallery(); };
+      const go = document.getElementById('gal-orig'); if (go) go.onclick = () => { mode = 'original'; idx = 0; drawGallery(); };
+      document.getElementById('q-dec').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('q-val').textContent = qty; };
+      document.getElementById('q-inc').onclick = () => { qty++; document.getElementById('q-val').textContent = qty; };
+      document.getElementById('q-b5g1').onclick = () => { qty = 5; document.getElementById('q-val').textContent = 5; showToast('5 units selected — +1 FREE unlocked!'); };
+      document.getElementById('pdp-add').onclick = () => addToCart(p.sku, qty);
+      document.getElementById('pdp-pin-btn').onclick = () => {
+        const res = validatePin(document.getElementById('pdp-pin').value);
+        document.getElementById('pdp-pin-out').innerHTML = res.valid ? `<span class="text-emerald-600 font-bold">✓ ${res.region} • Est. ${res.days} • ₹${res.rate} (FREE ≥ ₹4,999)</span>` : `<span class="text-red-500 font-bold">${res.error}</span>`;
+      };
+    }
+
+    function renderCheckout(app) {
+      if (LAST_ORDER) {
+        const o = LAST_ORDER;
+        app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-10"><div class="rounded-3xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-[#14172a] p-6 sm:p-8 space-y-5"><p class="text-xs font-bold uppercase tracking-wider text-emerald-600">✓ Order Saved • Official WhatsApp Confirmation Ready</p><h1 class="font-display text-3xl font-extrabold">${o.orderNumber}</h1><a href="${o.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-2xl bg-[#25D366] hover:bg-[#1fb958] text-white font-bold py-4 text-base shadow-lg">💬 Confirm Order on WhatsApp (+91 86902 24124) →</a><div class="rounded-2xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-4 text-sm space-y-1.5"><div class="flex justify-between"><span>Pricing Tier</span><strong>${o.pricingTier} (${o.channel.replaceAll('_',' ')})</strong></div><div class="flex justify-between"><span>Subtotal</span><strong>₹${o.subtotal.toLocaleString('en-IN')}</strong></div>${o.totalFreeQty > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>Buy 5 Get 1 Free</span><span>+${o.totalFreeQty} FREE</span></div>` : ''}<div class="flex justify-between"><span>Shipping</span><strong>${o.shippingFee===0?'FREE (≥ ₹4,999)':'₹'+o.shippingFee}</strong></div><div class="flex justify-between text-base font-extrabold border-t border-black/10 pt-2"><span>Grand Total</span><span>₹${o.totalPayable.toLocaleString('en-IN')}</span></div>${o.paymentMethod === 'whatsapp_cod_150' ? `<p class="text-xs text-amber-700 dark:text-amber-300 font-bold pt-1">COD ₹150 Advance Deducted (₹0 Extra COD Fee) → Balance Due on Delivery: ₹${o.dueOnDelivery.toLocaleString('en-IN')}</p>` : ''}</div><div class="flex gap-3"><a href="#/track" class="rounded-xl border border-black/15 dark:border-white/15 px-4 py-2.5 text-xs font-bold">Track Order</a><button id="new-ord-btn" class="rounded-xl bg-[#0f1222] dark:bg-white text-white dark:text-[#0f1222] px-4 py-2.5 text-xs font-bold">Continue Shopping</button></div></div></div>`;
+        document.getElementById('new-ord-btn').onclick = () => { LAST_ORDER = null; location.hash = '#/shop'; };
+        return;
+      }
+      if (STATE.cart.length === 0) { app.innerHTML = `<div class="max-w-xl mx-auto px-4 py-16 text-center"><h1 class="font-display text-2xl font-bold">Your bag is empty</h1><a href="#/shop" class="inline-block mt-4 hnv-grad text-white font-bold px-6 py-3 rounded-full text-sm">Browse All 16 Products →</a></div>`; return; }
+      const u = getCurrentUser(), isDist = isApprovedDist(u);
+      let payMethod = 'whatsapp_prepaid', orderMode = 'distributor_personal', billType = 'MRP', pin = '110001';
+      const renderSummary = () => {
+        const q = calcQuote(STATE.cart, pin, payMethod);
+        const box = document.getElementById('co-summary');
+        if (q.error) { box.innerHTML = `<p class="text-xs text-red-600 font-bold">${q.error}</p>`; return; }
+        box.innerHTML = `<div class="space-y-2 text-xs">${q.lines.map((l) => `<div class="flex justify-between"><span>${esc(l.name)} × ${l.paidQty}${l.freeQty>0?` <strong class="text-emerald-600">+${l.freeQty} FREE</strong>`:''}</span><strong>₹${l.lineTotal.toLocaleString('en-IN')}</strong></div>`).join('')}</div><div class="border-t border-black/10 dark:border-white/10 pt-3 mt-3 space-y-1.5 text-sm"><div class="flex justify-between"><span>Subtotal (${q.pricingTier})</span><strong>₹${q.subtotal.toLocaleString('en-IN')}</strong></div><div class="flex justify-between"><span>Shipping</span><strong>${q.shippingPending?'Enter PIN':q.shippingFee===0?'FREE (≥ ₹4,999)':'₹'+q.shippingFee}</strong></div><div class="flex justify-between text-base font-extrabold border-t border-black/10 pt-2"><span>Grand Total</span><span>₹${q.totalPayable.toLocaleString('en-IN')}</span></div>${payMethod === 'whatsapp_cod_150' ? `<div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 p-3 text-xs space-y-1 mt-2"><div class="flex justify-between font-bold text-amber-800 dark:text-amber-300"><span>COD Advance Payable Now</span><span>₹${q.codAdvanceDeducted}</span></div><div class="flex justify-between"><span>Extra COD Fee</span><span>₹0 (Advance 100% Deducted)</span></div><div class="flex justify-between font-bold"><span>Due on Delivery</span><span>₹${q.dueOnDelivery.toLocaleString('en-IN')}</span></div></div>` : ''}</div>`;
+      };
+      app.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-12 gap-8">
+          <form id="co-form" class="lg:col-span-7 space-y-5">
+            <div><span class="inline-block rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-3 py-1 text-xs font-bold">💬 Official WhatsApp-Based Checkout • Zero Online Gateway</span><h1 class="font-display text-3xl font-extrabold mt-2">Complete Your Order</h1></div>
+            ${isDist ? `<div class="rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/20 p-4 space-y-3 text-xs"><p class="font-bold text-amber-900 dark:text-amber-300">Independent Distributor Mode (${u.distributorCode} • 40% DP Active)</p><div class="grid sm:grid-cols-3 gap-3"><select id="co-mode" class="rounded-xl border px-3 py-2 bg-white dark:bg-[#0b0d18]"><option value="distributor_personal">Personal / Stock Order</option><option value="distributor_for_customer">Direct-to-Customer Sale</option></select><select id="co-bill" class="rounded-xl border px-3 py-2 bg-white dark:bg-[#0b0d18]"><option value="MRP">Bill on MRP</option><option value="DP">Bill on DP</option></select><input id="co-sp" type="number" placeholder="Customer Selling Price ₹" class="rounded-xl border px-3 py-2 bg-white dark:bg-[#0b0d18]" /></div></div>` : ''}
+            <div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-5 space-y-3 text-sm"><h2 class="font-display font-bold text-lg">Delivery Address</h2><div class="grid sm:grid-cols-2 gap-3"><input required id="co-name" value="${esc(u?.fullName||'')}" placeholder="Full Name *" class="rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><input required id="co-mobile" value="${esc(u?.mobile||'')}" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-Digit Mobile *" class="rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /></div><input required id="co-addr" placeholder="Flat / Street Address *" class="w-full rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><div class="grid sm:grid-cols-3 gap-3"><input required id="co-city" value="New Delhi" placeholder="City *" class="rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><input required id="co-state" value="Delhi" placeholder="State *" class="rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><input required id="co-pin" value="110001" maxlength="6" placeholder="6-Digit PIN *" class="rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5 font-mono" /></div></div>
+            <div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-5 space-y-3 text-sm"><h2 class="font-display font-bold text-lg">Payment Method</h2><div class="grid sm:grid-cols-2 gap-3 text-xs"><label class="rounded-2xl border p-3.5 cursor-pointer flex gap-2 items-start"><input type="radio" name="pm" value="whatsapp_prepaid" checked /> <div><p class="font-bold">WhatsApp Prepaid (UPI / Bank)</p><p class="text-slate-500">Full amount confirmed on WhatsApp.</p></div></label><label class="rounded-2xl border p-3.5 cursor-pointer flex gap-2 items-start"><input type="radio" name="pm" value="whatsapp_cod_150" /> <div><p class="font-bold">COD (₹150 Advance — Deducted)</p><p class="text-slate-500">₹150 deducted from total • ₹0 extra COD fee.</p></div></label></div></div>
+            <button type="submit" class="w-full hnv-grad text-white font-bold py-4 rounded-2xl text-base shadow-lg">Order Now via WhatsApp →</button>
+          </form>
+          <aside class="lg:col-span-5 rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 h-fit sticky top-24"><h2 class="font-display font-bold text-lg mb-4">Order Summary</h2><div id="co-summary"></div></aside>
+        </div>
+      `;
+      document.getElementById('co-pin').oninput = (e) => { pin = e.target.value; renderSummary(); };
+      document.querySelectorAll('input[name="pm"]').forEach((r) => r.onchange = (e) => { payMethod = e.target.value; renderSummary(); });
+      if (isDist) { document.getElementById('co-mode').onchange = (e) => orderMode = e.target.value; document.getElementById('co-bill').onchange = (e) => billType = e.target.value; }
+      renderSummary();
+      document.getElementById('co-form').onsubmit = (e) => {
+        e.preventDefault();
+        const q = calcQuote(STATE.cart, pin, payMethod);
+        if (q.error || q.shippingPending) { showToast(q.error || 'Valid 6-digit PIN required'); return; }
+        const sp = isDist && orderMode === 'distributor_for_customer' ? Number(document.getElementById('co-sp')?.value || 0) : 0;
+        const orderNumber = `HNV2-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${String(STATE.orders.length+1).padStart(4,'0')}`;
+        const order = {
+          id: 'ord-' + Date.now(), orderNumber, userId: u ? u.id : null, distributorId: isDist ? u.id : null,
+          channel: isDist ? orderMode : 'retail_customer', pricingTier: q.pricingTier, billType: isDist ? billType : 'MRP',
+          recipientName: document.getElementById('co-name').value.trim(), recipientMobile: document.getElementById('co-mobile').value.trim(),
+          shippingAddress: { addressLine1: document.getElementById('co-addr').value.trim(), city: document.getElementById('co-city').value.trim(), state: document.getElementById('co-state').value.trim(), pincode: pin },
+          items: q.lines.map((l) => ({ sku: l.sku, name: l.name, paidQty: l.paidQty, freeQty: l.freeQty, lineTotal: l.lineTotal })),
+          subtotal: q.subtotal, totalFreeQty: q.totalFreeQty, promoValue: q.totalPromoValue,
+          shippingFee: q.shippingFee, codAdvanceDeducted: q.codAdvanceDeducted, totalPayable: q.totalPayable, dueOnDelivery: q.dueOnDelivery,
+          distributorSellingPrice: sp >= q.subtotal ? sp : null, distributorMargin: sp >= q.subtotal ? roundMoney(sp - q.subtotal) : null,
+          paymentMethod: payMethod, paymentStatus: 'awaiting_whatsapp_confirmation', status: 'order_placed_whatsapp',
+          courierPartner: null, awbNumber: null, createdAt: new Date().toISOString()
+        };
+        order.whatsappUrl = buildWhatsAppUrl(order);
+        order.items.forEach((it) => { STATE.inventory[it.sku] = Math.max(0, (STATE.inventory[it.sku] ?? 150) - (it.paidQty + it.freeQty)); });
+        STATE.orders.unshift(order); STATE.cart = []; saveState(); LAST_ORDER = order; showToast(`Order ${orderNumber} saved!`); renderRoute();
+      };
+    }
+
+    function renderAccount(app) {
+      const u = getCurrentUser();
+      if (!u) {
+        app.innerHTML = `<div class="max-w-md mx-auto px-4 py-12"><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4"><h1 class="font-display text-2xl font-bold">Sign In to Hanovia</h1><form id="login-form" class="space-y-3 text-sm"><input required id="lg-email" type="email" placeholder="Email" class="w-full rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><input required id="lg-pass" type="password" placeholder="Password" class="w-full rounded-xl border border-black/15 dark:border-white/15 bg-[#f6f4f8] dark:bg-[#0b0d18] px-3.5 py-2.5" /><p id="lg-err" class="text-xs text-red-600 hidden"></p><button class="w-full hnv-grad text-white font-bold py-3 rounded-xl">Sign In</button></form><p class="text-xs text-slate-500 pt-3 border-t">Want 1-click staging logins? <a href="#/test-area" class="text-[#ff3d77] font-bold underline">Open Test Area →</a></p></div></div>`;
+        document.getElementById('login-form').onsubmit = (e) => {
+          e.preventDefault();
+          const email = document.getElementById('lg-email').value.trim().toLowerCase(), pass = document.getElementById('lg-pass').value;
+          const found = STATE.users.find((x) => x.email.toLowerCase() === email && x.pass === pass);
+          const err = document.getElementById('lg-err');
+          if (!found) { err.textContent = 'Invalid email or password.'; err.classList.remove('hidden'); return; }
+          if (found.role === 'distributor_pending') { err.textContent = 'Your distributor application is Under Process (2–3 business days). Login unlocks after approval.'; err.classList.remove('hidden'); return; }
+          if (found.role === 'distributor_rejected') { err.textContent = 'Distributor application rejected. You may reapply after the 10-day cooldown.'; err.classList.remove('hidden'); return; }
+          STATE.currentUserId = found.id; saveState(); showToast(`Signed in as ${found.fullName}`); renderRoute();
+        };
+        return;
+      }
+      const myOrders = STATE.orders.filter((o) => o.userId === u.id || o.distributorId === u.id);
+      app.innerHTML = `<div class="max-w-5xl mx-auto px-4 py-8 space-y-6"><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 flex flex-wrap items-center justify-between gap-4"><div><h1 class="font-display text-2xl font-bold">${esc(u.fullName)}</h1><p class="text-xs text-slate-500">${esc(u.email)} • Role: <strong class="uppercase">${u.role.replaceAll('_',' ')}</strong> ${u.distributorCode ? '• ID: '+u.distributorCode : ''}</p></div><div class="flex gap-2">${u.role === 'distributor_approved' ? `<a href="#/distributor" class="rounded-xl bg-amber-100 text-amber-900 px-4 py-2 text-xs font-bold">Distributor Portal</a>` : ''}${ADMIN_ROLES.includes(u.role) ? `<a href="#/admin" class="rounded-xl bg-[#0f1222] text-white px-4 py-2 text-xs font-bold">Admin Console</a>` : ''}<button id="signout-btn" class="rounded-xl border border-black/15 dark:border-white/15 px-4 py-2 text-xs font-bold">Sign Out</button></div></div><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6"><h2 class="font-display font-bold text-lg mb-3">Your Orders (${myOrders.length})</h2>${myOrders.length === 0 ? `<p class="text-xs text-slate-500">No orders yet. <a href="#/shop" class="text-[#ff3d77] font-bold underline">Shop now</a></p>` : myOrders.map((o) => `<div class="rounded-2xl border border-black/10 dark:border-white/10 p-4 mb-2 flex flex-wrap items-center justify-between gap-3 text-xs"><div><strong>${o.orderNumber}</strong> • ₹${o.totalPayable.toLocaleString('en-IN')} • Status: <strong>${o.status}</strong></div><a href="${o.whatsappUrl}" target="_blank" class="rounded-lg bg-[#25D366] text-white px-3 py-1.5 font-bold">WhatsApp</a></div>`).join('')}</div></div>`;
+      document.getElementById('signout-btn').onclick = () => { STATE.currentUserId = null; saveState(); showToast('Signed out'); renderRoute(); };
+    }
+
+    function renderDistributor(app) {
+      const u = getCurrentUser();
+      if (isApprovedDist(u)) {
+        const inc = calcDistributorIncome(u.id);
+        app.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 space-y-6"><div class="rounded-3xl bg-[#0f1222] text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-bold text-[#ff9f1c]">APPROVED INDEPENDENT DISTRIBUTOR • ${u.distributorCode}</p><h1 class="font-display text-3xl font-extrabold mt-1">${esc(u.fullName)}</h1><p class="text-xs text-slate-300 mt-1">Uniform 40% DP • Buy 5 Get 1 Free (All 16 Products &amp; Kits) • Independent Direct-to-Customer Sales</p></div><a href="#/shop" class="hnv-grad text-white font-bold px-6 py-3 rounded-full text-sm">Place DP Order →</a></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-5"><p class="text-xs text-slate-500">Eligible Monthly Sales</p><p class="font-display text-2xl font-extrabold mt-1">₹${inc.monthlySales.toLocaleString('en-IN')}</p><p class="text-[11px] text-slate-500 mt-1">${inc.qualifies?'✓ Qualified for 10% Income!':'₹'+inc.remainingFor20k.toLocaleString('en-IN')+' to ₹20,000'}</p></div><div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-5"><p class="text-xs text-slate-500">10% Monthly Income</p><p class="font-display text-2xl font-extrabold text-emerald-600 mt-1">₹${inc.monthlyIncome.toLocaleString('en-IN')}</p><p class="text-[11px] text-slate-500 mt-1">10% of entire month when ≥ ₹20,000</p></div><div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-5"><p class="text-xs text-slate-500">Independent Reseller Margin</p><p class="font-display text-2xl font-extrabold text-[#ff9f1c] mt-1">₹${inc.margin.toLocaleString('en-IN')}</p><p class="text-[11px] text-slate-500 mt-1">${inc.custCount} Customer • ${inc.personalCount} Personal</p></div><div class="rounded-2xl bg-white dark:bg-[#14172a] border border-black/10 dark:border-white/10 p-5"><p class="text-xs text-slate-500">Bonus Tiers</p><p class="text-xs font-bold mt-2">Tier 1 (₹3L): ${inc.tier1Pct}%</p><p class="text-xs font-bold mt-1">Tier 2 (₹5L): ${inc.tier2Pct}%</p></div></div></div>`;
+        return;
+      }
+      app.innerHTML = `<div class="max-w-5xl mx-auto px-4 py-8 grid lg:grid-cols-12 gap-8"><form id="dist-apply" class="lg:col-span-7 rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4 text-sm"><h1 class="font-display text-2xl font-extrabold">Apply as Independent Distributor</h1><p class="text-xs text-slate-500">40% DP • Optional Sponsor Code • Manual Review (2–3 days) • Rejected applicants receive exact reason and may reapply after 10 days.</p><div class="grid sm:grid-cols-2 gap-3"><input required id="da-name" placeholder="Full Name *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="da-mobile" maxlength="10" placeholder="10-Digit Mobile *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="da-email" type="email" placeholder="Email *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="da-pass" type="password" placeholder="Password *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="da-city" placeholder="City *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="da-pin" maxlength="6" placeholder="6-Digit PIN *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /></div><input id="da-sponsor" placeholder="Sponsor Code (Optional, e.g. HAN000021)" class="w-full rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18] font-mono" /><p id="da-msg" class="text-xs font-bold hidden"></p><button class="w-full hnv-grad text-white font-bold py-3.5 rounded-xl">Submit Distributor Application</button></form><div class="lg:col-span-5 rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4 text-sm h-fit"><h2 class="font-display text-lg font-bold">Check Application Status &amp; 10-Day Cooldown</h2><div class="flex gap-2"><input id="cs-email" type="email" placeholder="applicant@example.com" class="flex-1 rounded-xl border px-3 py-2 bg-[#f6f4f8] dark:bg-[#0b0d18] text-xs" /><button id="cs-btn" class="rounded-xl bg-[#0f1222] text-white px-4 py-2 text-xs font-bold">Check</button></div><div id="cs-out" class="text-xs"></div></div></div>`;
+      document.getElementById('dist-apply').onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById('da-email').value.trim().toLowerCase(), msg = document.getElementById('da-msg');
+        const prev = STATE.applications.find((a) => a.email.toLowerCase() === email);
+        if (prev && prev.status === 'rejected' && prev.reapplyEligibleAt && Date.now() < new Date(prev.reapplyEligibleAt).getTime()) {
+          const days = Math.ceil((new Date(prev.reapplyEligibleAt).getTime() - Date.now()) / 86400000);
+          msg.className = 'text-xs font-bold text-red-600';
+          msg.textContent = `Blocked (10-Day Cooldown): ${days} day(s) remaining. Reason: ${prev.rejectionReason}`; return;
+        }
+        const appObj = { id: 'app-'+Date.now(), applicantName: document.getElementById('da-name').value.trim(), email, mobile: document.getElementById('da-mobile').value.trim(), city: document.getElementById('da-city').value.trim(), state: 'India', pincode: document.getElementById('da-pin').value.trim(), sponsorCode: document.getElementById('da-sponsor').value.trim().toUpperCase() || null, status: 'under_process', rejectionReason: null, reapplyEligibleAt: null, createdAt: new Date().toISOString() };
+        STATE.applications.unshift(appObj);
+        if (!STATE.users.some((x) => x.email.toLowerCase() === email)) STATE.users.push({ id: 'usr-d-'+Date.now(), email, pass: document.getElementById('da-pass').value, fullName: appObj.applicantName, mobile: appObj.mobile, role: 'distributor_pending', distributorCode: null });
+        saveState();
+        msg.className = 'text-xs font-bold text-emerald-600';
+        msg.textContent = '✓ Application submitted! Status: Under Process (2–3 business days). Login unlocks after approval.';
+      };
+      document.getElementById('cs-btn').onclick = () => {
+        const email = document.getElementById('cs-email').value.trim().toLowerCase(), a = STATE.applications.find((x) => x.email.toLowerCase() === email);
+        document.getElementById('cs-out').innerHTML = !a ? `<p class="text-red-500">No application found for ${esc(email)}.</p>` : `<div class="rounded-xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-3 space-y-1"><p><strong>${esc(a.applicantName)}</strong> — <span class="uppercase font-bold">${a.status}</span></p>${a.rejectionReason ? `<p class="text-red-600">Reason: ${esc(a.rejectionReason)}</p>` : ''}${a.reapplyEligibleAt ? `<p class="text-amber-600 font-bold">Reapply eligible on: ${new Date(a.reapplyEligibleAt).toLocaleDateString('en-IN')}</p>` : ''}</div>`;
+      };
+    }
+
+    function renderTrack(app) {
+      app.innerHTML = `<div class="max-w-2xl mx-auto px-4 py-10"><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 sm:p-8 space-y-4"><h1 class="font-display text-3xl font-extrabold">Honest Order Tracking</h1><p class="text-xs text-slate-500">Enter your exact Order Number and the last 4 digits of your delivery mobile. Unknown IDs are strictly rejected (never fabricated).</p><div class="grid sm:grid-cols-12 gap-2 text-sm"><input id="tr-id" placeholder="HNV2-YYYYMMDD-0001" class="sm:col-span-6 rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18] font-mono" /><input id="tr-p4" maxlength="4" placeholder="Last 4 digits" class="sm:col-span-3 rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18] font-mono" /><button id="tr-btn" class="sm:col-span-3 hnv-grad text-white font-bold rounded-xl py-2.5">Track</button></div><div id="tr-out" class="text-xs"></div></div></div>`;
+      document.getElementById('tr-btn').onclick = () => {
+        const id = document.getElementById('tr-id').value.trim().toUpperCase(), p4 = document.getElementById('tr-p4').value.trim();
+        const o = STATE.orders.find((x) => x.orderNumber.toUpperCase() === id), out = document.getElementById('tr-out');
+        if (!o) { out.innerHTML = `<p class="text-red-600 font-bold">404 — No order found matching "${esc(id)}".</p>`; return; }
+        if (!p4 || !String(o.recipientMobile).endsWith(p4)) { out.innerHTML = `<p class="text-red-600 font-bold">403 — Last 4 mobile digits did not match.</p>`; return; }
+        out.innerHTML = `<div class="rounded-2xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-4 space-y-1.5"><p class="font-bold text-sm">${o.orderNumber} — <span class="text-emerald-600 uppercase">${o.status}</span></p><p>Payment: <strong>${o.paymentStatus}</strong> • Total: <strong>₹${o.totalPayable.toLocaleString('en-IN')}</strong></p><p>Courier: ${o.courierPartner || 'Awaiting Dispatch'} • AWB: ${o.awbNumber || 'Pending'}</p></div>`;
+      };
+    }
+
+    function renderSupport(app) {
+      app.innerHTML = `<div class="max-w-3xl mx-auto px-4 py-10"><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4"><h1 class="font-display text-3xl font-extrabold">Customer Support &amp; Grievance Desk</h1><p class="text-xs text-slate-500">WhatsApp +91 86902 24124 • hanovia.official2406@gmail.com • 48-hour SLA</p><form id="sup-form" class="space-y-3 text-sm"><div class="grid sm:grid-cols-2 gap-3"><input required id="sp-name" placeholder="Full Name *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><input required id="sp-email" type="email" placeholder="Email *" class="rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /></div><input required id="sp-sub" placeholder="Subject / Order Number *" class="w-full rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]" /><textarea required id="sp-msg" rows="3" placeholder="How can we help?" class="w-full rounded-xl border px-3 py-2.5 bg-[#f6f4f8] dark:bg-[#0b0d18]"></textarea><button class="hnv-grad text-white font-bold px-6 py-3 rounded-xl">Submit Ticket</button></form><p id="sp-out" class="text-xs font-bold text-emerald-600"></p></div></div>`;
+      document.getElementById('sup-form').onsubmit = (e) => {
+        e.preventDefault();
+        const t = { id: 'tkt-'+Date.now(), ticketNumber: `HNV2-TKT-${1001+STATE.tickets.length}`, name: document.getElementById('sp-name').value.trim(), email: document.getElementById('sp-email').value.trim(), subject: document.getElementById('sp-sub').value.trim(), message: document.getElementById('sp-msg').value.trim(), status: 'open', createdAt: new Date().toISOString() };
+        STATE.tickets.unshift(t); saveState();
+        document.getElementById('sp-out').textContent = `✓ Ticket ${t.ticketNumber} logged! 48-hour SLA active.`;
+      };
+    }
+
+    function renderPolicy(app, slug) {
+      const pol = POLICIES[slug] || POLICIES['shipping-policy'];
+      app.innerHTML = `<div class="max-w-3xl mx-auto px-4 py-10 space-y-4"><div class="flex flex-wrap gap-2">${Object.entries(POLICIES).map(([k,v]) => `<a href="#/policies/${k}" class="px-3 py-1.5 rounded-full text-xs font-bold border ${k===slug?'bg-[#0f1222] text-white':'bg-white dark:bg-[#14172a]'}">${v.title}</a>`).join('')}</div><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 sm:p-8 space-y-3"><h1 class="font-display text-2xl font-extrabold">${pol.title}</h1><p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">${pol.body}</p></div></div>`;
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map((r) => r.map((v) => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = filename; a.click();
+    }
+
+    function renderAdmin(app) {
+      const u = getCurrentUser();
+      if (!hasPerm(u, 'dashboard:view')) { app.innerHTML = `<div class="max-w-xl mx-auto px-4 py-16 text-center space-y-4"><h1 class="font-display text-2xl font-extrabold">7-Role RBAC Admin Console</h1><p class="text-sm text-slate-500">Sign in as one of the 7 staff roles to access least-privilege admin tools.</p><a href="#/test-area" class="inline-block hnv-grad text-white font-bold px-6 py-3 rounded-xl text-sm">Switch Role in Test Area →</a></div>`; return; }
+      const tabs = [['orders',`Orders (${STATE.orders.length})`],['inventory','Inventory (16)'],['distributors',`Distributors (${STATE.applications.length})`],['finance','Finance & CSV'],['support',`Support (${STATE.tickets.length})`],['audit',`Audit Log (${STATE.auditLogs.length})`]];
+      let bodyHtml = '';
+      if (ADMIN_TAB === 'orders') bodyHtml = !hasPerm(u,'orders:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden for role ${u.role}.</p>` : STATE.orders.length === 0 ? `<p class="text-xs text-slate-500">No orders yet. Place a test order in Checkout!</p>` : STATE.orders.map((o) => `<div class="rounded-2xl border border-black/10 dark:border-white/10 p-4 mb-2 flex flex-wrap items-center justify-between gap-3 text-xs"><div><strong>${o.orderNumber}</strong> • ${esc(o.recipientName)} • ₹${o.totalPayable.toLocaleString('en-IN')} • Pay: <strong>${o.paymentStatus}</strong> • Status: <strong>${o.status}</strong></div>${hasPerm(u,'orders:update') ? `<div class="flex gap-2"><button data-opay="${o.orderNumber}" class="rounded-lg bg-emerald-600 text-white px-3 py-1.5 font-bold">Confirm Paid</button><button data-odel="${o.orderNumber}" class="rounded-lg bg-[#0f1222] text-white px-3 py-1.5 font-bold">Mark Delivered</button></div>` : `<span class="text-slate-400">Read-Only</span>`}</div>`).join('');
+      else if (ADMIN_TAB === 'inventory') bodyHtml = !hasPerm(u,'inventory:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden.</p>` : `<div class="space-y-2 text-xs">${CATALOG.map((p) => `<div class="flex items-center justify-between border-b border-black/5 py-2"><span><strong>${p.sku}</strong> — ${esc(p.name)} (Stock: <strong>${STATE.inventory[p.sku]??150}</strong>)</span>${hasPerm(u,'inventory:update') ? `<button data-restock="${p.sku}" class="rounded-lg bg-[#0f1222] text-white px-3 py-1 font-bold">+50 Stock</button>` : ''}</div>`).join('')}</div>`;
+      else if (ADMIN_TAB === 'distributors') bodyHtml = !hasPerm(u,'distributors:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden.</p>` : STATE.applications.map((a) => `<div class="rounded-2xl border border-black/10 dark:border-white/10 p-4 mb-2 flex flex-wrap items-center justify-between gap-3 text-xs"><div><strong>${esc(a.applicantName)}</strong> (${esc(a.email)}) • Status: <strong class="uppercase">${a.status}</strong> ${a.rejectionReason?`• Reason: ${esc(a.rejectionReason)}`:''}</div>${hasPerm(u,'distributors:approve') && a.status === 'under_process' ? `<div class="flex gap-2"><button data-app-ok="${a.id}" class="rounded-lg bg-emerald-600 text-white px-3 py-1.5 font-bold">Approve</button><button data-app-no="${a.id}" class="rounded-lg bg-red-600 text-white px-3 py-1.5 font-bold">Reject (10d Cooldown)</button></div>` : ''}</div>`).join('');
+      else if (ADMIN_TAB === 'finance') bodyHtml = !hasPerm(u,'finance:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden — Finance Manager or Super Admin required.</p>` : `<div class="space-y-4 text-xs"><div class="flex gap-3"><button id="dl-orders-csv" class="rounded-xl bg-[#0f1222] text-white px-4 py-2.5 font-bold">⬇ Download Orders CSV</button><button id="dl-payouts-csv" class="hnv-grad text-white px-4 py-2.5 rounded-xl font-bold">⬇ Download Distributor Payouts CSV</button></div>${STATE.users.filter((x) => x.role === 'distributor_approved').map((d) => { const inc = calcDistributorIncome(d.id); return `<div class="rounded-xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-3"><strong>${d.fullName} (${d.distributorCode})</strong> — Eligible Sales: ₹${inc.monthlySales.toLocaleString('en-IN')} • 10% Income: <strong class="text-emerald-600">₹${inc.monthlyIncome.toLocaleString('en-IN')}</strong></div>`; }).join('')}</div>`;
+      else if (ADMIN_TAB === 'support') bodyHtml = !hasPerm(u,'support:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden.</p>` : STATE.tickets.length === 0 ? `<p class="text-xs text-slate-500">No support tickets yet.</p>` : STATE.tickets.map((t) => `<div class="rounded-xl border p-3 mb-2 text-xs flex justify-between"><div><strong>${t.ticketNumber}</strong> • ${esc(t.subject)} (${t.status})</div>${hasPerm(u,'support:update') && t.status!=='resolved'?`<button data-tkt="${t.ticketNumber}" class="rounded bg-emerald-600 text-white px-2.5 py-1 font-bold">Resolve</button>`:''}</div>`).join('');
+      else if (ADMIN_TAB === 'audit') bodyHtml = !hasPerm(u,'audit:read') ? `<p class="text-xs text-red-500 font-bold">403 Forbidden — Super Admin or Finance Manager only.</p>` : STATE.auditLogs.length === 0 ? `<p class="text-xs text-slate-500">No audit entries yet.</p>` : STATE.auditLogs.map((l) => `<div class="font-mono text-[11px] bg-[#f6f4f8] dark:bg-[#0b0d18] rounded-lg p-2 mb-1.5"><strong class="text-[#ff3d77]">${l.action}</strong> • ${l.actorRole} • ${l.entityType}:${l.entityId} • ${new Date(l.createdAt).toLocaleTimeString()}</div>`).join('');
+
+      app.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 space-y-5"><div class="rounded-3xl bg-[#0f1222] text-white p-6 flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-bold text-[#ff9f1c] uppercase">Active Role: ${u.role.replaceAll('_',' ')}</p><h1 class="font-display text-2xl font-extrabold">Hanovia 2.0 Admin Console</h1></div><a href="#/test-area" class="hnv-grad text-white px-4 py-2 rounded-xl text-xs font-bold">Switch Role</a></div><div class="flex flex-wrap gap-2">${tabs.map(([id,lbl]) => `<button data-atab="${id}" class="px-4 py-2 rounded-full text-xs font-bold ${ADMIN_TAB===id?'bg-[#0f1222] text-white':'bg-white dark:bg-[#14172a] border'}">${lbl}</button>`).join('')}</div><div class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-5">${bodyHtml}</div></div>`;
+      document.querySelectorAll('[data-atab]').forEach((b) => b.onclick = () => { ADMIN_TAB = b.dataset.atab; renderAdmin(app); });
+      document.querySelectorAll('[data-opay]').forEach((b) => b.onclick = () => { const o = STATE.orders.find(x=>x.orderNumber===b.dataset.opay); if(o){o.paymentStatus='confirmed_paid'; o.status='confirmed'; addAudit('ORDER_PAID','order',o.orderNumber); saveState(); renderAdmin(app);} });
+      document.querySelectorAll('[data-odel]').forEach((b) => b.onclick = () => { const o = STATE.orders.find(x=>x.orderNumber===b.dataset.odel); if(o){o.status='delivered'; addAudit('ORDER_DELIVERED','order',o.orderNumber); saveState(); renderAdmin(app);} });
+      document.querySelectorAll('[data-restock]').forEach((b) => b.onclick = () => { STATE.inventory[b.dataset.restock] = (STATE.inventory[b.dataset.restock]||0)+50; addAudit('INVENTORY_UPDATED','inventory',b.dataset.restock); saveState(); renderAdmin(app); });
+      document.querySelectorAll('[data-app-ok]').forEach((b) => b.onclick = () => { const a = STATE.applications.find(x=>x.id===b.dataset.appOk); if(a){ a.status='approved'; const usr = STATE.users.find(x=>x.email.toLowerCase()===a.email.toLowerCase()); if(usr){ usr.role='distributor_approved'; usr.distributorCode='HAN0000'+String(22+STATE.users.length); } addAudit('DISTRIBUTOR_APPROVED','application',a.id); saveState(); renderAdmin(app); } });
+      document.querySelectorAll('[data-app-no]').forEach((b) => b.onclick = () => { const a = STATE.applications.find(x=>x.id===b.dataset.appNo); if(a){ a.status='rejected'; a.rejectionReason='Incomplete KYC verification'; a.reapplyEligibleAt=new Date(Date.now()+COOLDOWN_DAYS*86400000).toISOString(); const usr = STATE.users.find(x=>x.email.toLowerCase()===a.email.toLowerCase()); if(usr) usr.role='distributor_rejected'; addAudit('DISTRIBUTOR_REJECTED','application',a.id); saveState(); renderAdmin(app); } });
+      document.querySelectorAll('[data-tkt]').forEach((b) => b.onclick = () => { const t = STATE.tickets.find(x=>x.ticketNumber===b.dataset.tkt); if(t){t.status='resolved'; addAudit('TICKET_RESOLVED','ticket',t.ticketNumber); saveState(); renderAdmin(app);} });
+      const dlOrd = document.getElementById('dl-orders-csv'); if (dlOrd) dlOrd.onclick = () => downloadCsv('hanovia-v2-orders.csv', [['OrderNumber','Channel','Tier','Subtotal','FreeUnits','Shipping','CodDeducted','TotalPayable','DueOnDelivery','Status'], ...STATE.orders.map(o=>[o.orderNumber,o.channel,o.pricingTier,o.subtotal,o.totalFreeQty,o.shippingFee,o.codAdvanceDeducted,o.totalPayable,o.dueOnDelivery,o.status])]);
+      const dlPay = document.getElementById('dl-payouts-csv'); if (dlPay) dlPay.onclick = () => downloadCsv('hanovia-v2-payouts.csv', [['DistributorCode','FullName','MonthlySales','MonthlyIncomeINR','ResellerMargin'], ...STATE.users.filter(x=>x.role==='distributor_approved').map(d=>{const i=calcDistributorIncome(d.id); return [d.distributorCode,d.fullName,i.monthlySales,i.monthlyIncome,i.margin];})]);
+    }
+
+    function renderTestArea(app) {
+      const u = getCurrentUser();
+      let simSku = 'HNV-KIT-015', simQty = 5, simPin = '110001', simPay = 'whatsapp_cod_150';
+      const drawSim = () => {
+        const q = calcQuote([{ sku: simSku, qty: simQty }], simPin, simPay);
+        document.getElementById('sim-out').innerHTML = q.error ? `<p class="text-red-500">${q.error}</p>` : `<div class="grid sm:grid-cols-5 gap-3 rounded-2xl bg-[#f6f4f8] dark:bg-[#0b0d18] p-4 text-xs"><div><p class="text-slate-500">Tier &amp; Subtotal</p><p class="font-bold text-base">${q.pricingTier} ₹${q.subtotal.toLocaleString('en-IN')}</p></div><div><p class="text-slate-500">Buy 5 Get 1 Free</p><p class="font-bold text-base text-emerald-600">+${q.totalFreeQty} FREE</p></div><div><p class="text-slate-500">Shipping (≥₹4,999 Free)</p><p class="font-bold text-base">${q.shippingFee===0?'FREE':'₹'+q.shippingFee}</p></div><div><p class="text-slate-500">Payable Now (WhatsApp)</p><p class="font-bold text-base text-[#ff3d77]">₹${q.payableNowViaWhatsapp.toLocaleString('en-IN')}</p></div><div><p class="text-slate-500">Due on Delivery</p><p class="font-bold text-base">₹${q.dueOnDelivery.toLocaleString('en-IN')}</p></div></div>`;
+      };
+      app.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+          <div class="rounded-3xl bg-[#0f1222] text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div><p class="text-xs font-bold text-[#ff9f1c]">HANOVIA 2.0 • WHOLE INTERACTIVE TEST AREA</p><h1 class="font-display text-3xl font-extrabold mt-1">1-Click Persona Switcher, Rule Simulator &amp; 10/10 Live Exam</h1><p class="text-xs text-slate-300 mt-1">Supabase Mugdha Schema: <code>hnv2_*</code> (7 isolated tables live) • Active Session: <strong>${u ? esc(u.fullName)+' ('+u.role+')' : 'Guest (MRP)'}</strong></p></div>
+            <button id="ta-guest" class="rounded-xl bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-bold">Switch to Guest</button>
+          </div>
+          <section class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold">1-Click Persona Switcher (All 10 Seeded Accounts)</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">${SEED_USERS.map((acc) => `<div class="rounded-2xl border p-3.5 flex flex-col justify-between gap-2 ${u?.id===acc.id?'border-[#ff3d77] bg-pink-50/40 dark:bg-pink-950/20':'border-black/10 dark:border-white/10'}"><div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${acc.role.replaceAll('_',' ')}</span><p class="font-bold text-xs mt-1.5">${esc(acc.fullName)}</p><p class="text-[10px] font-mono text-slate-400 truncate">${acc.email}</p></div><button data-sw="${acc.id}" class="w-full rounded-lg bg-[#0f1222] dark:bg-white text-white dark:text-[#0f1222] py-1.5 text-[11px] font-bold">${u?.id===acc.id?'✓ Active':'Switch'}</button></div>`).join('')}</div>
+          </section>
+          <section class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold">Live Rule Verifier (B5G1 All 16 SKUs/Kits • ₹4,999 Free Shipping • COD ₹150 Deducted)</h2>
+            <div class="grid sm:grid-cols-4 gap-3 text-xs">
+              <select id="sim-sku" class="rounded-xl border px-3 py-2 bg-[#f6f4f8] dark:bg-[#0b0d18]">${CATALOG.map((p) => `<option value="${p.sku}" ${p.sku==='HNV-KIT-015'?'selected':''}>${p.sku} • ${esc(p.name)} (₹${p.mrp})</option>`).join('')}</select>
+              <input id="sim-qty" type="number" min="1" value="5" class="rounded-xl border px-3 py-2 bg-[#f6f4f8] dark:bg-[#0b0d18]" />
+              <input id="sim-pin" maxlength="6" value="110001" class="rounded-xl border px-3 py-2 bg-[#f6f4f8] dark:bg-[#0b0d18] font-mono" />
+              <select id="sim-pay" class="rounded-xl border px-3 py-2 bg-[#f6f4f8] dark:bg-[#0b0d18]"><option value="whatsapp_cod_150">COD (₹150 Deducted • ₹0 Fee)</option><option value="whatsapp_prepaid">WhatsApp Prepaid</option></select>
+            </div>
+            <div id="sim-out"></div>
+          </section>
+          <section class="rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#14172a] p-6 space-y-4">
+            <div class="flex items-center justify-between"><h2 class="font-display text-lg font-bold">Live 10/10 Automated Self-Verification Suite</h2><button id="run-exam" class="hnv-grad text-white font-bold px-5 py-2.5 rounded-xl text-xs">▶ Run All 10 Live Checks</button></div>
+            <div id="exam-out" class="space-y-2 text-xs"></div>
+          </section>
+        </div>
+      `;
+      document.getElementById('ta-guest').onclick = () => { STATE.currentUserId = null; saveState(); showToast('Switched to Guest'); renderTestArea(app); };
+      document.querySelectorAll('[data-sw]').forEach((b) => b.onclick = () => {
+        const target = STATE.users.find((x) => x.id === b.dataset.sw);
+        if (target.role === 'distributor_pending') { showToast('403 Blocked: Pending distributor cannot log in before approval!'); return; }
+        STATE.currentUserId = target.id; saveState(); showToast(`Switched to ${target.fullName} (${target.role})`); renderTestArea(app);
+      });
+      document.getElementById('sim-sku').onchange = (e) => { simSku = e.target.value; drawSim(); };
+      document.getElementById('sim-qty').oninput = (e) => { simQty = Math.max(1, Number(e.target.value)||1); drawSim(); };
+      document.getElementById('sim-pin').oninput = (e) => { simPin = e.target.value; drawSim(); };
+      document.getElementById('sim-pay').onchange = (e) => { simPay = e.target.value; drawSim(); };
+      drawSim();
+      document.getElementById('run-exam').onclick = () => {
+        const qKit = calcQuote([{ sku: 'HNV-KIT-015', qty: 5 }], '110001', 'whatsapp_cod_150', null);
+        const qUnlim = calcQuote([{ sku: 'HNV-SUN-001', qty: 15 }], '400001', 'whatsapp_prepaid', null);
+        const qBelow = calcQuote([{ sku: 'HNV-SUN-001', qty: 1 }], '110001', 'whatsapp_cod_150', null);
+        const qDist = calcQuote([{ sku: 'HNV-SUN-001', qty: 1 }], '110001', 'whatsapp_prepaid', SEED_USERS[1]);
+        const checks = [
+          ['1. All 16 Real Catalog Products Loaded (Zero Placeholders)', CATALOG.length === 16],
+          ['2. All 80 Bespoke Studio Images + 44 Original Packaging Photos Present', CATALOG.reduce((s,p)=>s+p.generatedImages.length,0) === 80 && CATALOG.reduce((s,p)=>s+p.originalImages.length,0) === 44],
+          ['3. Buy 5 Get 1 Free on Care Kits (HNV-KIT-015 × 5 → +1 Free)', qKit.totalFreeQty === 1 && qKit.shippingFee === 0],
+          ['4. Unlimited Buy 5 Get 1 Scaling (Qty 15 → +3 Free, No Max Cap)', qUnlim.totalFreeQty === 3],
+          ['5. ₹4,999 Free Shipping & Below-Threshold Zone Rate (₹79 Delhi)', qBelow.shippingFee === 79 && qKit.shippingFee === 0],
+          ['6. COD ₹150 Advance Deducted with ZERO Extra COD Fee', qBelow.totalPayable === 968 && qBelow.codAdvanceDeducted === 150 && qBelow.dueOnDelivery === 818],
+          ['7. Approved Distributor 40% DP Active (HNV-SUN-001 = ₹533) & Hidden from Guests', qDist.subtotal === 533 && qBelow.subtotal === 889],
+          ['8. WhatsApp Checkout URL Targets Official +91 86902 24124', buildWhatsAppUrl({ orderNumber:'HNV2-TEST', channel:'retail_customer', pricingTier:'MRP', billType:'MRP', items:qKit.lines, subtotal:qKit.subtotal, shippingFee:0, totalPayable:qKit.totalPayable, paymentMethod:'whatsapp_cod_150', codAdvanceDeducted:150, dueOnDelivery:qKit.dueOnDelivery, recipientName:'Test', recipientMobile:'9876543210', shippingAddress:{addressLine1:'CP',city:'Delhi',state:'Delhi',pincode:'110001'} }).startsWith('https://wa.me/918690224124?text=')],
+          ['9. 7-Role Least-Privilege RBAC Enforced', hasPerm(SEED_USERS[3],'audit:read') && !hasPerm(SEED_USERS[5],'finance:read') && hasPerm(SEED_USERS[7],'finance:read')],
+          ['10. 10-Day Distributor Rejection Cooldown Configured', COOLDOWN_DAYS === 10]
+        ];
+        const passed = checks.filter((c) => c[1]).length;
+        document.getElementById('exam-out').innerHTML = `<p class="font-bold text-emerald-600 mb-2">SCORE: ${passed}/${checks.length} PASSED</p>` +
+          checks.map(([name, ok]) => `<div class="rounded-xl p-2.5 border ${ok?'border-emerald-200 bg-emerald-50/50 dark:bg-emerald-950/20':'border-red-300 bg-red-50'} flex justify-between"><span>${name}</span><strong class="${ok?'text-emerald-600':'text-red-600'}">${ok?'PASS':'FAIL'}</strong></div>`).join('');
+      };
+    }
+
+    function renderRoute() {
+      const app = document.getElementById('app');
+      const raw = (location.hash || '#/').replace(/^#/, '');
+      const parts = raw.split('/').filter(Boolean);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (parts.length === 0) return renderHome(app);
+      if (parts[0] === 'shop') return renderShop(app);
+      if (parts[0] === 'product') return renderProduct(app, parts[1]);
+      if (parts[0] === 'checkout') return renderCheckout(app);
+      if (parts[0] === 'account') return renderAccount(app);
+      if (parts[0] === 'distributor') return renderDistributor(app);
+      if (parts[0] === 'track') return renderTrack(app);
+      if (parts[0] === 'support') return renderSupport(app);
+      if (parts[0] === 'policies') return renderPolicy(app, parts[1]);
+      if (parts[0] === 'admin') return renderAdmin(app);
+      if (parts[0] === 'test-area') return renderTestArea(app);
+      renderHome(app);
+    }
+
+    async function boot() {
+      const res = await fetch('./catalog.json');
+      const data = await res.json();
+      CATALOG = (data.products || []).map((p) => {
+        const gen = (p.generated_images || []).map((i) => typeof i === 'string' ? i : i.url).filter(Boolean);
+        const orig = (p.original_images || []).map((i) => typeof i === 'string' ? i : i.url).filter(Boolean);
+        return {
+          sku: p.sku, slug: p.slug === 'acne care' ? 'acne-pores-face-serum' : p.slug,
+          name: p.name, category: p.category || (p.sku.includes('KIT') ? 'Kits' : 'Skin'),
+          itemType: p.sku.includes('KIT') ? 'kit' : 'single',
+          mrp: Number(p.mrp || p.price || p.pricing?.mrp || 0),
+          netQty: p.net_quantity || p.net_qty || '',
+          tagline: p.tagline || p.short_description || p.subtitle || '',
+          description: p.description || '',
+          ingredients: Array.isArray(p.key_ingredients) ? p.key_ingredients.join(', ') : (p.ingredients || ''),
+          howToUse: Array.isArray(p.how_to_use) ? p.how_to_use.join(' ') : (p.how_to_use || ''),
+          primaryImage: gen[0] || orig[0] || '', generatedImages: gen, originalImages: orig
+        };
+      });
+      TESTIMONIALS = data.testimonials || [
+        { name: 'Priya S.', city: 'Pune', quote: 'Zero white cast on Indian skin—my daily SPF holy grail.' },
+        { name: 'Neha K.', city: 'Delhi', quote: 'PDRN Pink Collagen Cream transformed my barrier in two weeks.' },
+        { name: 'Amit R.', city: 'Lucknow', quote: 'Complete Hair Care Kit reduced hair fall noticeably within a month.' },
+        { name: 'Sana M.', city: 'Mumbai', quote: 'Acne & Pores Serum calmed breakouts without drying my skin.' }
+      ];
+      updateHeader(); renderRoute();
+    }
+
+    document.getElementById('cart-open-btn').onclick = openCartDrawer;
+    document.getElementById('cart-close-btn').onclick = closeCartDrawer;
+    document.getElementById('cart-backdrop').onclick = closeCartDrawer;
+    document.getElementById('theme-toggle').onclick = () => document.documentElement.classList.toggle('dark');
+    window.addEventListener('hashchange', renderRoute);
+    boot();
+  </script>
+</body>
+</html>
