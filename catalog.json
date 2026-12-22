@@ -1,0 +1,4056 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21T12:59:47Z",
+  "source_website": "https://hanoviaofficial.com",
+  "catalog_stats": {
+    "total_products": 16,
+    "single_products": 12,
+    "care_kits": 4,
+    "total_generated_images": 80,
+    "total_original_images": 44,
+    "total_sample_ui_reviews": 44,
+    "total_verified_homepage_testimonials": 4
+  },
+  "ai_builder_rules": {
+    "purpose": "Strict anti-hallucination and layout contract for the downstream website-building AI consuming this JSON.",
+    "strict_data_binding": [
+      "ALWAYS bind products, routes, cart items, images, prices, and cross-sell cards strictly by 'sku' or 'slug'. Never match by fuzzy title or category.",
+      "NEVER assign an image URL from Product A to Product B. Every product's 'generated_images' (5 bespoke 4:5 photos) and 'original_images' arrays are self-contained and 1-to-1 verified.",
+      "NEVER invent prices, fake struck-through MRPs, fake discount percentages, fake clinical trial percentages, or unverified ingredients.",
+      "Use exact 'selling_price_inr' and display 'Inclusive of all taxes'. For kits, do NOT claim a bundle discount percentage because kit prices equal the exact sum of included items—highlight routine completeness, gifting presentation, and the sitewide 'Buy 5 Get 1 Free' offer instead."
+    ],
+    "responsive_image_rules": {
+      "aspect_ratio": "4:5",
+      "mobile_layout": "2-column catalog grid with aspect-[4/5] cards; full-width swipeable 4:5 carousel on PDP with thumbnail strip below.",
+      "desktop_layout": "4-column catalog grid with aspect-[4/5] cards; 2-column PDP with sticky left 4:5 gallery (main image + 5-thumbnail rail) and scrollable right buy-box.",
+      "css_class_recommendation": "aspect-[4/5] w-full object-cover object-center rounded-xl bg-[#F7F5F2]",
+      "gallery_ordering": "Render generated_images[0] ('hero_studio') as the default catalog card and primary PDP image, followed by generated_images[1..4], then append original_images at the end (or under an 'Original Packaging Photos' tab) for label verification and buyer trust."
+    },
+    "indian_d2c_accessible_luxury_design_system": {
+      "brand_positioning": "Accessible Korean-inspired clinical luxury + Indian botanical heritage. Make Indian middle-class buyers feel the quality is unmistakably worth every rupee so they never hesitate or look to negotiate.",
+      "visual_palette": {
+        "background_primary": "#FAF8F5",
+        "surface_card": "#FFFFFF",
+        "surface_stone": "#F2EDE6",
+        "text_primary": "#1C1917",
+        "text_muted": "#6B645C",
+        "accent_luxury": "#9A7B56",
+        "accent_success": "#2E5A44"
+      },
+      "typography": "Clean editorial serif for headings (e.g., Cormorant Garamond or Playfair Display) paired with crisp geometric sans-serif for UI, prices, and ingredients (e.g., Plus Jakarta Sans or Inter).",
+      "trust_and_conversion_elements": [
+        "Show 'Inclusive of all taxes', 'Free Shipping on Prepaid Orders above ₹4,999', 'COD available (₹40 handling fee)', and 'Ships in 24–48 hrs' near the Add to Cart button.",
+        "Highlight UPI / GPay / PhonePe / Paytm / Cards via Razorpay in checkout trust badges.",
+        "Render Amazon-style 'Frequently Bought Together' (1-click multi-add bundle box) and 'You May Also Like' carousel using each product's exact cross_sell SKU arrays.",
+        "AVOID cheap discount-mall popups, spinning wheels, blinking countdown timers, or bargain-bin UI badges."
+      ]
+    },
+    "reviews_handling_rules": {
+      "verified_testimonials": "brand_and_storefront.verified_homepage_testimonials contains 4 real buyer quotes scraped verbatim from hanoviaofficial.com. Safe to display on homepage.",
+      "sample_ui_reviews": "Every entry in product.sample_ui_reviews has 'is_sample_placeholder': true. Use these to build and preview realistic Indian D2C review cards during development, and wire a config flag (e.g., SHOW_SAMPLE_REVIEWS=false in production) so they are replaced as soon as real verified reviews are collected."
+    },
+    "routing_and_cleanup_rules": [
+      "Use 'recommended_clean_slug' for clean URLs (e.g., /product/acne-pores-face-serum) and add a redirect from legacy live paths (especially /#/p/acne%20care -> /product/acne-pores-face-serum).",
+      "Do NOT reproduce the live-site bugs listed in live_site_audit_flags (such as '4.7 (0)' empty star ratings, double space in 'Hanovia  Anti Aging', or the mismatched acne subtitle on Dark Spot Serum)."
+    ]
+  },
+  "brand_and_storefront": {
+    "brand_name": "HANOVIA",
+    "tagline": "Hanovia Official – Korean-inspired Skin & Hair Care",
+    "country_of_origin": "India",
+    "currency": "INR",
+    "tax_policy": "All prices inclusive of all taxes",
+    "contact": {
+      "email": "hanovia.official2406@gmail.com",
+      "phone": "8690224124",
+      "support_hours": "Mon–Sat, 10am–6pm IST"
+    },
+    "active_offers": [
+      {
+        "scope": "sitewide",
+        "offer_text": "Buy 5 Get 1 Free",
+        "source": "live_product_offers_public"
+      }
+    ],
+    "shipping_and_returns": {
+      "free_shipping_threshold_inr": 4999,
+      "free_shipping_condition": "Free Shipping on Prepaid Orders above ₹4,999",
+      "dispatch_time": "Orders ship within 24–48 hours",
+      "standard_delivery": "4–6 days",
+      "express_delivery": "2–3 days",
+      "cod_available": true,
+      "cod_handling_fee_inr": 40,
+      "cod_condition": "Available on serviceable pincodes",
+      "return_policy": "Report damaged or wrong items within 7 days with photos for a replacement or refund."
+    },
+    "payments": {
+      "gateway": "Razorpay",
+      "supported_methods": [
+        "UPI",
+        "Google Pay",
+        "PhonePe",
+        "Paytm",
+        "Credit/Debit Cards",
+        "Net Banking",
+        "Wallets",
+        "Cash on Delivery (₹40 fee)"
+      ]
+    },
+    "verified_homepage_testimonials": [
+      {
+        "reviewer_name": "Priya S.",
+        "city": "Pune",
+        "rating": 5,
+        "quote": "The dark spot serum is light and absorbs fast. My face looks even after a few weeks.",
+        "related_slug": "dark-spot-face-serum",
+        "is_sample_placeholder": false,
+        "source": "live_hanovia_homepage"
+      },
+      {
+        "reviewer_name": "Neha K.",
+        "city": "Delhi",
+        "rating": 5,
+        "quote": "The tinted sunscreen gives a natural finish and doesn't feel sticky at all.",
+        "related_slug": "tinted-sunscreen-spf50",
+        "is_sample_placeholder": false,
+        "source": "live_hanovia_homepage"
+      },
+      {
+        "reviewer_name": "Amit R.",
+        "city": "Lucknow",
+        "rating": 4,
+        "quote": "Jadibuti oil smells herbal and not too heavy. Delivery came in 4 days.",
+        "related_slug": "jadibuti-hair-oil",
+        "is_sample_placeholder": false,
+        "source": "live_hanovia_homepage"
+      },
+      {
+        "reviewer_name": "Sana M.",
+        "city": "Mumbai",
+        "rating": 5,
+        "quote": "Vitamin C face wash leaves my skin fresh without feeling dry.",
+        "related_slug": "vitamin-c-face-wash",
+        "is_sample_placeholder": false,
+        "source": "live_hanovia_homepage"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does delivery take?",
+        "answer": "Standard delivery takes 4–6 days and express 2–3 days. Orders ship within 24–48 hours."
+      },
+      {
+        "question": "Is cash on delivery available?",
+        "answer": "Yes, for a ₹40 handling fee, on serviceable pincodes."
+      },
+      {
+        "question": "How do returns work?",
+        "answer": "Report damaged or wrong items within 7 days with photos and we'll arrange a replacement or refund."
+      },
+      {
+        "question": "Should I patch test?",
+        "answer": "Yes. Patch test serums with actives such as retinol or acids first, and use sunscreen in the day."
+      }
+    ],
+    "live_site_audit_summary": [
+      "All 16 catalog cards on the live site show a hardcoded placeholder rating of '4.7 (0)'.",
+      "Homepage hero slide for Dark Spot Serum showed a mismatched acne/open-pores subtitle.",
+      "Product slug 'acne care' contains a literal space (encoded as 'acne%20care').",
+      "Product name 'Hanovia  Anti Aging' contains a double space.",
+      "All 4 Care Kits have 0 dedicated kit photographs on the live site (now solved with 20 bespoke kit photos)."
+    ]
+  },
+  "products": [
+    {
+      "sku": "HNV-SUN-001",
+      "slug": "tinted-sunscreen-spf50",
+      "recommended_clean_slug": "tinted-sunscreen-spf50",
+      "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+      "raw_live_name": "Hanovia Tinted Sunscreen",
+      "product_page_url": "https://hanoviaofficial.com/#/p/tinted-sunscreen-spf50",
+      "item_type": "single",
+      "category": "Sun",
+      "selling_price_inr": 889,
+      "formatted_price": "₹889",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "50g",
+      "short_positioning_tagline": "Sheer universal-tint mineral-hybrid SPF 50 that replaces heavy daily foundation in Indian heat with zero white cast.",
+      "description": "Tinted sunscreen cream with foundation for everyday sun protection and a naturally radiant look.",
+      "benefits": [
+        "SPF 50+ PA++++",
+        "Protects and nourishes",
+        "Evens the appearance of skin tone",
+        "Hydrates",
+        "Non-sticky"
+      ],
+      "ingredients": "Niacinamide, Hyaluronic Acid, Aloe Vera Extract, Vitamin E, Green Tea Extract, Titanium Dioxide",
+      "how_to_use": "Apply evenly before sun exposure and reapply as directed.",
+      "routine_slot": "AM (Final skincare step, reapply every 3-4 hrs)",
+      "target_concerns": [
+        "UVA/UVB Sun Damage",
+        "White Cast",
+        "Uneven Tone",
+        "Humid-Weather Greasiness"
+      ],
+      "suitable_for": "All Indian skin tones (fair to deep wheatish); oily, combination, and normal skin.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/fjMSAtSo.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Warm travertine architectural hero with sheer universal tint smear",
+          "buyer_doubt_solved": "Proves luxury D2C positioning and shows the exact beige-neutral tint shade upfront",
+          "alt_text": "Hanovia Tinted Sunscreen SPF 50 tube on warm travertine stone with sheer skin-tint swatch"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/ojC8xyDV.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Two-finger sunscreen swatch on medium-tan Indian hand",
+          "buyer_doubt_solved": "Solves the #1 Indian buyer doubt: whether tinted SPF looks ashy, orange, or heavy at the full 2-finger dose",
+          "alt_text": "Two-finger measurement of Hanovia Tinted Sunscreen blending invisibly on Indian skin"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/VVgr2RB4.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman blending tinted sunscreen on sunlit cheek",
+          "buyer_doubt_solved": "Demonstrates real skin-like velvet finish in natural daylight without cakey makeup buildup",
+          "alt_text": "Indian woman applying Hanovia Tinted Sunscreen on cheek in morning sunlight"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Kk4YrfJ5.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Morning commute tote flatlay with sunglasses and daily essentials",
+          "buyer_doubt_solved": "Connects the product to daily office/college commutes where one tube replaces BB cream + SPF",
+          "alt_text": "Hanovia Tinted Sunscreen flatlay inside an everyday leather tote with sunglasses"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/LBvnbHN1.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Frosted glass golden-hour macro with fine sweat-resistant water droplets",
+          "buyer_doubt_solved": "Visually communicates breathable, sweat-friendly protection built for Indian summers",
+          "alt_text": "Macro shot of Hanovia Tinted Sunscreen tube on frosted glass with water droplets in warm sunlight"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796094178836-6812f0f0-45a8-454a-9184-1aabd26a494a-1000224611.png",
+          "alt_text": "Hanovia Tinted Sunscreen",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095804283-794c124f-0750-49e5-924b-8f5cce76f186-1000224612.png",
+          "alt_text": "Hanovia Tinted Sunscreen",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095808336-263fc1f1-94e6-4303-a906-00946073d710-1000224616.png",
+          "alt_text": "Hanovia Tinted Sunscreen",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095810780-aaab4624-6b8b-4c8e-8230-54239ea7d8de-1000224617.png",
+          "alt_text": "Hanovia Tinted Sunscreen",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095812745-02b5294b-b35c-438f-aeb2-0ae268b18c92-1000224618.png",
+          "alt_text": "Hanovia Tinted Sunscreen",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-009",
+            "slug": "vitamin-c-face-wash",
+            "recommended_clean_slug": "vitamin-c-face-wash",
+            "name": "Hanovia Vitamin C Face Wash",
+            "selling_price_inr": 579,
+            "pairing_reason": "Gentle morning cleanse before SPF application"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Prevents pigmentation from darkening under Indian sun"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-SUN-002",
+            "slug": "hybrid-sunscreen-spf50",
+            "recommended_clean_slug": "hybrid-sunscreen-spf50",
+            "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 679,
+            "recommendation_reason": "Untinted invisible-finish SPF 50 alternative"
+          },
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "recommendation_reason": "Plumping Korean-style barrier moisturizer under sunscreen"
+          },
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "Full 5-step brightening and sun-protection routine"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Ritu Sharma",
+          "city": "Jaipur",
+          "rating": 5,
+          "date": "2026-11-18",
+          "title": "Actually works on wheatish skin without turning grey",
+          "body": "Most tinted sunscreens either look too pale or oxidize orange on me within an hour. This one settles into a natural skin-like matte finish in 2 minutes. I stopped using compact powder for office.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Meenakshi Nair",
+          "city": "Kochi",
+          "rating": 5,
+          "date": "2026-11-29",
+          "title": "Survives Kerala humidity",
+          "body": "Very light texture and doesn't sting near the eyes even when I sweat during my morning commute. Price felt slightly on the higher side first, but one tube easily lasts 6-7 weeks.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Ananya Verma",
+          "city": "Noida",
+          "rating": 4,
+          "date": "2026-12-08",
+          "title": "Good daily replacement for BB cream",
+          "body": "Gives light even coverage for minor redness and doesn't pill over moisturizer. Just wish there was a bigger 100g pack because I reapply twice a day.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Tinted Sunscreen SPF 50 PA++++ (50g) | Hanovia Official",
+        "meta_description": "Shop Hanovia Tinted Sunscreen SPF 50 PA++++ at ₹889 (inclusive of all taxes). Sheer universal-tint mineral-hybrid SPF 50 that replaces heavy daily foundation in Indian heat with zero white cast.",
+        "keywords": [
+          "Hanovia Tinted Sunscreen SPF 50 PA++++",
+          "Hanovia Sun",
+          "UVA/UVB Sun Damage",
+          "White Cast",
+          "Uneven Tone",
+          "Humid-Weather Greasiness",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site displays placeholder 4.7 (0) rating on catalog cards."
+      ],
+      "priceAmount": 889,
+      "priceCurrency": "INR",
+      "title": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+      "imageUrl": "https://iili.io/fjMSAtSo.png",
+      "images": [
+        "https://iili.io/fjMSAtSo.png",
+        "https://iili.io/ojC8xyDV.png",
+        "https://iili.io/VVgr2RB4.png",
+        "https://iili.io/Kk4YrfJ5.png",
+        "https://iili.io/LBvnbHN1.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796094178836-6812f0f0-45a8-454a-9184-1aabd26a494a-1000224611.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095804283-794c124f-0750-49e5-924b-8f5cce76f186-1000224612.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095808336-263fc1f1-94e6-4303-a906-00946073d710-1000224616.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095810780-aaab4624-6b8b-4c8e-8230-54239ea7d8de-1000224617.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/0cc38869-9612-4dff-bc0d-cfb6d52fb2cc/1796095812745-02b5294b-b35c-438f-aeb2-0ae268b18c92-1000224618.png"
+      ],
+      "price": 889,
+      "handle": "tinted-sunscreen-spf50",
+      "variants": [
+        {
+          "id": "HNV-SUN-001",
+          "sku": "HNV-SUN-001",
+          "title": "50g",
+          "priceAmount": 889,
+          "priceCurrency": "INR",
+          "price": 889,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/fjMSAtSo.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SUN-002",
+      "slug": "hybrid-sunscreen-spf50",
+      "recommended_clean_slug": "hybrid-sunscreen-spf50",
+      "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+      "raw_live_name": "Hanovia Hybrid Sunscreen",
+      "product_page_url": "https://hanoviaofficial.com/#/p/hybrid-sunscreen-spf50",
+      "item_type": "single",
+      "category": "Sun",
+      "selling_price_inr": 679,
+      "formatted_price": "₹679",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "50g",
+      "short_positioning_tagline": "Invisible, zero-white-cast hybrid SPF 50 built for both harsh Indian sun and all-day laptop screen exposure.",
+      "description": "Chemical and mineral hybrid sunscreen with SPF 50 PA++++ broad-spectrum UVA/UVB protection.",
+      "benefits": [
+        "SPF 50 PA++++",
+        "High UV protection",
+        "Hydrates and keeps skin soft",
+        "Evens skin tone",
+        "Lightweight and non-sticky"
+      ],
+      "ingredients": "Chemical & mineral UV filters",
+      "how_to_use": "Apply generously before sun exposure and reapply as directed.",
+      "routine_slot": "AM (Daily outdoor & indoor blue-light protection)",
+      "target_concerns": [
+        "UVA/UVB Rays",
+        "Blue Light (HEV)",
+        "White Cast",
+        "Oily Shine"
+      ],
+      "suitable_for": "Men and women; all skin types including oily, acne-prone, and deeper Indian skin tones.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/GU1cQdAE.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Clean marble plinth with optical crystal prism light refraction",
+          "buyer_doubt_solved": "Signals clinical UVA/UVB + blue-light (HEV) hybrid defense with understated luxury",
+          "alt_text": "Hanovia Hybrid Sunscreen SPF 50 on white marble with crystal prism light"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/foYeaLtC.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Zero-white-cast translucent gel-lotion smear on Indian forearm",
+          "buyer_doubt_solved": "Directly proves invisible absorption on deeper skin tones with no chalky residue",
+          "alt_text": "Hanovia Hybrid Sunscreen invisible non-greasy swatch on Indian forearm"
+        },
+        {
+          "order": 3,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/MX3ugU3d.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit work-from-home wooden desk beside laptop and ceramic mug",
+          "buyer_doubt_solved": "Highlights indoor blue-light and window-UV protection for desk professionals",
+          "alt_text": "Hanovia Hybrid Sunscreen on a sunlit wooden work desk next to a laptop"
+        },
+        {
+          "order": 4,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/hfwqD8F1.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Poolside stone ledge with crisp water-resistant splash droplets",
+          "buyer_doubt_solved": "Shows sweat- and water-friendly durability for travel and humid Indian afternoons",
+          "alt_text": "Hanovia Hybrid Sunscreen on sunlit poolside stone with fresh water splash"
+        },
+        {
+          "order": 5,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/NxKiFZUK.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Unisex Indian man holding sunscreen tube on bright apartment balcony",
+          "buyer_doubt_solved": "Expands buyer appeal to Indian men who avoid sticky or tinted sunscreens",
+          "alt_text": "Indian man holding Hanovia Hybrid Sunscreen on a sunlit outdoor balcony"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/c56528d8-a154-4276-9942-d0bbabde2f45/1796398826442-9f721701-77e0-4694-8a7f-0c574555e4c6-1000226222.png",
+          "alt_text": "Hanovia Hybrid Sunscreen",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-004",
+            "slug": "acne care",
+            "recommended_clean_slug": "acne-pores-face-serum",
+            "name": "Hanovia Acne & Pores Face Serum",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Lightweight non-comedogenic SPF to pair with acne actives"
+          },
+          {
+            "sku": "HNV-SKN-008",
+            "slug": "glutathione-face-cleanser",
+            "recommended_clean_slug": "glutathione-face-cleanser",
+            "name": "Hanovia Glutathione Face Cleanser",
+            "selling_price_inr": 579,
+            "pairing_reason": "Cleanly removes sunscreen and city grime at night"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "recommendation_reason": "Light-coverage tinted SPF 50 option"
+          },
+          {
+            "sku": "HNV-KIT-015",
+            "slug": "acne-care-kit",
+            "recommended_clean_slug": "acne-care-kit",
+            "name": "Acne Care Kit",
+            "selling_price_inr": 2385,
+            "recommendation_reason": "Includes this sunscreen with Acne Serum and Vitamin C Face Wash"
+          },
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "Complete 4-step daily defense and collagen care kit"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Siddharth Kulkarni",
+          "city": "Pune",
+          "rating": 5,
+          "date": "2026-11-12",
+          "title": "Zero white cast even on beard stubble",
+          "body": "Finally a sunscreen that doesn't get stuck in my beard or make my face look oily during bike rides. Absorbs like a light lotion and has no strong perfume smell.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Pooja Deshmukh",
+          "city": "Nagpur",
+          "rating": 5,
+          "date": "2026-11-26",
+          "title": "Best under ₹700 for daily indoor + outdoor use",
+          "body": "I sit in front of two monitors all day and step out at lunch. Doesn't feel heavy at all and never caused any tiny bumps on my forehead like other chemical sunscreens.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Harshvardhan Joshi",
+          "city": "Ahmedabad",
+          "rating": 4,
+          "date": "2026-12-09",
+          "title": "Clean matte-natural finish",
+          "body": "Packaging is neat and travel-friendly. Takes about 30 seconds to blend completely, after that you forget you have anything on. Delivery reached in 3 days.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Hybrid Sunscreen SPF 50 PA++++ (50g) | Hanovia Official",
+        "meta_description": "Shop Hanovia Hybrid Sunscreen SPF 50 PA++++ at ₹679 (inclusive of all taxes). Invisible, zero-white-cast hybrid SPF 50 built for both harsh Indian sun and all-day laptop screen exposure.",
+        "keywords": [
+          "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+          "Hanovia Sun",
+          "UVA/UVB Rays",
+          "Blue Light (HEV)",
+          "White Cast",
+          "Oily Shine",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site only has 1 original product photo; generated 5-shot gallery fills all PDP angles."
+      ],
+      "priceAmount": 679,
+      "priceCurrency": "INR",
+      "title": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+      "imageUrl": "https://iili.io/GU1cQdAE.png",
+      "images": [
+        "https://iili.io/GU1cQdAE.png",
+        "https://iili.io/foYeaLtC.png",
+        "https://iili.io/MX3ugU3d.png",
+        "https://iili.io/hfwqD8F1.png",
+        "https://iili.io/NxKiFZUK.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/c56528d8-a154-4276-9942-d0bbabde2f45/1796398826442-9f721701-77e0-4694-8a7f-0c574555e4c6-1000226222.png"
+      ],
+      "price": 679,
+      "handle": "hybrid-sunscreen-spf50",
+      "variants": [
+        {
+          "id": "HNV-SUN-002",
+          "sku": "HNV-SUN-002",
+          "title": "50g",
+          "priceAmount": 679,
+          "priceCurrency": "INR",
+          "price": 679,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/GU1cQdAE.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-003",
+      "slug": "anti-aging-face-serum",
+      "recommended_clean_slug": "anti-aging-face-serum",
+      "name": "Hanovia Anti-Aging Face Serum",
+      "raw_live_name": "Hanovia  Anti Aging",
+      "product_page_url": "https://hanoviaofficial.com/#/p/anti-aging-face-serum",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 1179,
+      "formatted_price": "₹1,179",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "30ml",
+      "short_positioning_tagline": "Concentrated peptide-and-botanical renewal serum that targets fine lines and dullness without harsh peeling.",
+      "description": "Anti-ageing face serum with Kojic Acid, Betaine, Retinol, Hyaluronic Acid and Ectoin.",
+      "benefits": [
+        "Helps reduce the appearance of fine lines and wrinkles",
+        "Brightens skin tone",
+        "Deep hydration and plump-looking skin",
+        "Helps protect and support the skin barrier"
+      ],
+      "ingredients": "Kojic Acid, Betaine, Retinol, Hyaluronic Acid, Ectoin",
+      "how_to_use": "Use as directed on clean skin. Follow product instructions when using retinol.",
+      "routine_slot": "PM (Evening treatment; follow with SPF next morning)",
+      "target_concerns": [
+        "Fine Lines",
+        "Loss of Firmness",
+        "Early Aging Signs",
+        "Dull Texture"
+      ],
+      "suitable_for": "Adults 25+ seeing early fine lines, dehydration lines, or tired evening skin.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/ke1wUmeA.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Midnight charcoal slate architectural hero with soft rim light",
+          "buyer_doubt_solved": "Elevates ₹1,179 clinical serum into prestige night-repair territory",
+          "alt_text": "Hanovia Anti-Aging Face Serum bottle on dark charcoal slate stone"
+        },
+        {
+          "order": 2,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/UFCsKXBo.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Precision glass pipette suspending a crystal-clear active drop",
+          "buyer_doubt_solved": "Highlights concentrated clinical potency and hygienic controlled dosing",
+          "alt_text": "Close-up of glass dropper dispensing a drop of Hanovia Anti-Aging Face Serum"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/1V7opcdd.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Early-30s Indian woman applying evening serum in warm vanity mirror",
+          "buyer_doubt_solved": "Relatable target demographic showing real evening self-care ritual",
+          "alt_text": "Indian woman in her early 30s applying Hanovia Anti-Aging Serum in front of a mirror"
+        },
+        {
+          "order": 4,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/AwKdH3JD.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Three watery-silky serum drops on the back of an Indian hand",
+          "buyer_doubt_solved": "Reassures buyers that the serum is non-sticky and layers cleanly under night cream",
+          "alt_text": "Three clear drops of Hanovia Anti-Aging Serum on the back of an Indian hand"
+        },
+        {
+          "order": 5,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/75o1L2yS.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Evening ceramic vanity tray with jade gua sha and warm candle",
+          "buyer_doubt_solved": "Frames the serum as an aspirational yet attainable nightly ritual",
+          "alt_text": "Hanovia Anti-Aging Serum on an evening ceramic tray with jade gua sha and candle"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1792732880890-8eae58b7-f872-40fa-bdea-9419d2d845c4-1000201186.png",
+          "alt_text": "Hanovia Glow Face Serum",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226255775-e1741517-5227-407d-9ea0-b8e51689fc7d-1000212229.png",
+          "alt_text": "Hanovia Glow Face Serum",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226263645-7c7a2930-361a-4ab7-99ae-3ffef61d17ac-1000212232.png",
+          "alt_text": "Hanovia Glow Face Serum",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226271629-aa9d106a-d804-45d6-9c05-38bc4c04a3e5-1000212233.png",
+          "alt_text": "Hanovia Glow Face Serum",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226272503-b64fa1bd-9665-4ee2-a233-c643372d20f3-1000212234.png",
+          "alt_text": "Hanovia Glow Face Serum",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "pairing_reason": "Seals in anti-aging actives overnight for bouncy morning skin"
+          },
+          {
+            "sku": "HNV-SUN-002",
+            "slug": "hybrid-sunscreen-spf50",
+            "recommended_clean_slug": "hybrid-sunscreen-spf50",
+            "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 679,
+            "pairing_reason": "Essential next-day UV protection when using evening actives"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "Complete 4-step anti-aging regimen with cleanser, serum, cream & SPF"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "recommendation_reason": "Pairs well in AM if pigmentation is also a concern"
+          },
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "recommendation_reason": "Korean-inspired collagen capsule cream for barrier elasticity"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Shweta Menon",
+          "city": "Bengaluru",
+          "rating": 5,
+          "date": "2026-11-15",
+          "title": "Skin feels noticeably firmer in 3 weeks",
+          "body": "I'm 33 and started noticing smile lines and tired skin after long office hours. This serum absorbs fast, doesn't feel greasy in AC rooms, and my skin wakes up looking rested.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Kavita Bansal",
+          "city": "Chandigarh",
+          "rating": 5,
+          "date": "2026-12-01",
+          "title": "Gentle enough for sensitive skin",
+          "body": "Strong retinol serums always made my cheeks flake. This one gave me smoother texture without any redness or purging. Definitely worth the price compared to imported brands.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Deepa Iyer",
+          "city": "Chennai",
+          "rating": 4,
+          "date": "2026-12-10",
+          "title": "Nice dropper bottle, very lightweight",
+          "body": "Three drops cover my entire face and neck easily. Been using it at night with the pink collagen cream and the hydration lasts till morning.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Anti-Aging Face Serum (30ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Anti-Aging Face Serum at ₹1,179 (inclusive of all taxes). Concentrated peptide-and-botanical renewal serum that targets fine lines and dullness without harsh peeling.",
+        "keywords": [
+          "Hanovia Anti-Aging Face Serum",
+          "Hanovia Skin",
+          "Fine Lines",
+          "Loss of Firmness",
+          "Early Aging Signs",
+          "Dull Texture",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live DB name contains double space ('Hanovia  Anti Aging'); normalized in clean_name."
+      ],
+      "priceAmount": 1179,
+      "priceCurrency": "INR",
+      "title": "Hanovia Anti-Aging Face Serum",
+      "imageUrl": "https://iili.io/ke1wUmeA.png",
+      "images": [
+        "https://iili.io/ke1wUmeA.png",
+        "https://iili.io/UFCsKXBo.png",
+        "https://iili.io/1V7opcdd.png",
+        "https://iili.io/AwKdH3JD.png",
+        "https://iili.io/75o1L2yS.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1792732880890-8eae58b7-f872-40fa-bdea-9419d2d845c4-1000201186.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226255775-e1741517-5227-407d-9ea0-b8e51689fc7d-1000212229.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226263645-7c7a2930-361a-4ab7-99ae-3ffef61d17ac-1000212232.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226271629-aa9d106a-d804-45d6-9c05-38bc4c04a3e5-1000212233.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/38b726f7-f347-4373-bee9-bc32baaf307f/1794226272503-b64fa1bd-9665-4ee2-a233-c643372d20f3-1000212234.png"
+      ],
+      "price": 1179,
+      "handle": "anti-aging-face-serum",
+      "variants": [
+        {
+          "id": "HNV-SKN-003",
+          "sku": "HNV-SKN-003",
+          "title": "30ml",
+          "priceAmount": 1179,
+          "priceCurrency": "INR",
+          "price": 1179,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/ke1wUmeA.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-004",
+      "slug": "acne care",
+      "recommended_clean_slug": "acne-pores-face-serum",
+      "name": "Hanovia Acne & Pores Face Serum",
+      "raw_live_name": "HANOVIA Acne & Pores Face Serum",
+      "product_page_url": "https://hanoviaofficial.com/#/p/acne%20care",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 1127,
+      "formatted_price": "₹1,127",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "30ml",
+      "short_positioning_tagline": "Targeted blemish-and-pore clarifying serum that calms active breakouts and excess sebum without stripping your barrier.",
+      "description": "Helps Reduce Acne & Pimples,Minimizes the Appearance of Open Pores,Controls Excess Oil",
+      "benefits": [
+        "Helps Reduce Acne & Pimples: Salicylic Acid helps unclog pores and prevent breakouts.",
+        "Minimizes the Appearance of Open Pores: Niacinamide helps improve skin texture and balance excess oil.",
+        "Controls Excess Oil: Helps maintain a balanced and fresh-looking complexion.",
+        "Soothes Skin: Cica Extract and Plant Extracts help calm the appearance of redness and irritation.",
+        "Deep Hydration: Hyaluronic Acid helps maintain skin moisture and keeps skin hydrated.",
+        "Healthy Skin Glow: Vitamin E provides antioxidant support and helps maintain healthy-looking skin."
+      ],
+      "ingredients": "Cica Extract\nNiacinamide\nSalicylic Acid\nHyaluronic Acid\nAlPHA ARBUTIN \nHYALURONIC ACID\nSYMCACARE",
+      "how_to_use": "Cleanse your face with a gentle face wash.\nTake 2–3 drops of serum onto your fingertips.\nGently apply to your face and massage until absorbed.\nFollow with a suitable moisturizer.\nUse sunscreen during the daytime.",
+      "routine_slot": "PM (or AM & PM on oily/acne-prone zones + SPF in AM)",
+      "target_concerns": [
+        "Active Breakouts",
+        "Enlarged Pores",
+        "Excess Sebum",
+        "Post-Acne Redness"
+      ],
+      "suitable_for": "Oily, combination, and acne-prone skin (teens and adults, unisex).",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/LyAK3Avh.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cool pale limestone hero with fresh dewy tea tree sprigs",
+          "buyer_doubt_solved": "Balances clinical acne efficacy with soothing botanical calm",
+          "alt_text": "Hanovia Acne & Pores Face Serum on pale limestone with dewy botanical leaves"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Sd2ydm4g.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Glass petri plate macro showing crystal-clear watery serum drop",
+          "buyer_doubt_solved": "Proves zero-oil, non-comedogenic clarity that won't clog pores",
+          "alt_text": "Macro view of clear Hanovia Acne & Pores Serum drops on a glass lab dish"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/uMgbm5qz.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Young Indian man applying acne serum in bright bathroom mirror",
+          "buyer_doubt_solved": "Shows unisex everyday usability for oily/acne-prone Indian skin",
+          "alt_text": "Young Indian man applying Hanovia Acne & Pores Serum at a bathroom mirror"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/qg3VFvZx.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit marble bathroom sink counter with neatly folded sage towel",
+          "buyer_doubt_solved": "Places the bottle in an attainable, hygienic daily sink routine",
+          "alt_text": "Hanovia Acne & Pores Serum on a clean marble bathroom counter with a sage towel"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/YeGiJFnq.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian fingers holding open dropper catching a sunlit droplet",
+          "buyer_doubt_solved": "Shows real bottle ergonomics, scale in hand, and non-sticky fluid consistency",
+          "alt_text": "Close-up of Indian hand holding the dropper of Hanovia Acne & Pores Serum"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1793189542497-da88ce3d-3a72-47a6-b483-7718ba58cac0-1000204204.png",
+          "alt_text": "Hanovia Glow Face Serum – Pore Minimizing",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235631603-663e0567-a236-429e-a149-8cdf9129a7c3-1000212407.png",
+          "alt_text": "Hanovia Glow Face Serum – Pore Minimizing",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235633690-b256ed30-f528-4cfb-84d0-de7a970c8c5f-1000212408.png",
+          "alt_text": "Hanovia Glow Face Serum – Pore Minimizing",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235635020-8e7ac6db-cba9-4775-ae54-2a15070af259-1000212409.png",
+          "alt_text": "Hanovia Glow Face Serum – Pore Minimizing",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235636360-e3770e99-26d2-4e99-868a-9d1af17ed3de-1000212410.png",
+          "alt_text": "Hanovia Glow Face Serum – Pore Minimizing",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-009",
+            "slug": "vitamin-c-face-wash",
+            "recommended_clean_slug": "vitamin-c-face-wash",
+            "name": "Hanovia Vitamin C Face Wash",
+            "selling_price_inr": 579,
+            "pairing_reason": "Prepares oily skin cleanly before applying acne actives"
+          },
+          {
+            "sku": "HNV-SUN-002",
+            "slug": "hybrid-sunscreen-spf50",
+            "recommended_clean_slug": "hybrid-sunscreen-spf50",
+            "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 679,
+            "pairing_reason": "Protects healing acne marks from turning into dark spots"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-015",
+            "slug": "acne-care-kit",
+            "recommended_clean_slug": "acne-care-kit",
+            "name": "Acne Care Kit",
+            "selling_price_inr": 2385,
+            "recommendation_reason": "Complete 3-step acne control bundle (Wash + Serum + SPF)"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "recommendation_reason": "Next-stage serum for fading stubborn post-acne marks"
+          },
+          {
+            "sku": "HNV-SKN-008",
+            "slug": "glutathione-face-cleanser",
+            "recommended_clean_slug": "glutathione-face-cleanser",
+            "name": "Hanovia Glutathione Face Cleanser",
+            "selling_price_inr": 579,
+            "recommendation_reason": "Gentle brightening cleanser for sensitive acne-prone skin"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Rohan Malhotra",
+          "city": "Delhi",
+          "rating": 5,
+          "date": "2026-11-19",
+          "title": "Calmed my forehead bumps in 10 days",
+          "body": "My T-zone gets super oily by afternoon and I kept getting small whiteheads. Started using 3 drops every night after washing my face—oiliness reduced first and active pimples dried up without leaving dry patches.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Nidhi Agarwal",
+          "city": "Indore",
+          "rating": 5,
+          "date": "2026-12-02",
+          "title": "Pores near nose look much cleaner",
+          "body": "Doesn't tingle or burn like high-percentage acid serums. Texture is literally like water so it sinks right in. Ordering my second bottle with the Buy 5 Get 1 offer.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Tanvi Saxena",
+          "city": "Lucknow",
+          "rating": 4,
+          "date": "2026-12-11",
+          "title": "Works steadily if you are consistent",
+          "body": "Don't expect overnight magic on deep cystic acne, but for regular breakouts and open pores it works really well. Took about 2 weeks to see clear difference.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Acne & Pores Face Serum (30ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Acne & Pores Face Serum at ₹1,127 (inclusive of all taxes). Targeted blemish-and-pore clarifying serum that calms active breakouts and excess sebum without stripping your barrier.",
+        "keywords": [
+          "Hanovia Acne & Pores Face Serum",
+          "Hanovia Skin",
+          "Active Breakouts",
+          "Enlarged Pores",
+          "Excess Sebum",
+          "Post-Acne Redness",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live slug ('acne care') contains a literal space (URL-encoded as 'acne%20care'); use recommended_clean_slug 'acne-pores-face-serum' on the new site with a redirect from '/p/acne%20care'."
+      ],
+      "priceAmount": 1127,
+      "priceCurrency": "INR",
+      "title": "Hanovia Acne & Pores Face Serum",
+      "imageUrl": "https://iili.io/LyAK3Avh.png",
+      "images": [
+        "https://iili.io/LyAK3Avh.png",
+        "https://iili.io/Sd2ydm4g.png",
+        "https://iili.io/uMgbm5qz.png",
+        "https://iili.io/qg3VFvZx.png",
+        "https://iili.io/YeGiJFnq.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1793189542497-da88ce3d-3a72-47a6-b483-7718ba58cac0-1000204204.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235631603-663e0567-a236-429e-a149-8cdf9129a7c3-1000212407.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235633690-b256ed30-f528-4cfb-84d0-de7a970c8c5f-1000212408.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235635020-8e7ac6db-cba9-4775-ae54-2a15070af259-1000212409.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/ac05dc40-9e9c-4f08-a767-9189d85b8f1d/1794235636360-e3770e99-26d2-4e99-868a-9d1af17ed3de-1000212410.png"
+      ],
+      "price": 1127,
+      "handle": "acne-pores-face-serum",
+      "variants": [
+        {
+          "id": "HNV-SKN-004",
+          "sku": "HNV-SKN-004",
+          "title": "30ml",
+          "priceAmount": 1127,
+          "priceCurrency": "INR",
+          "price": 1127,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/LyAK3Avh.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-005",
+      "slug": "dark-spot-face-serum",
+      "recommended_clean_slug": "dark-spot-face-serum",
+      "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+      "raw_live_name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+      "product_page_url": "https://hanoviaofficial.com/#/p/dark-spot-face-serum",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 1127,
+      "formatted_price": "₹1,127",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "30ml",
+      "short_positioning_tagline": "High-clarity brightening serum engineered to fade stubborn Indian sun tan, melasma patches, and post-acne dark spots.",
+      "description": "Face serum specially formulated for acne and open pores.",
+      "benefits": [
+        "For Pigmentation & Dark Spot",
+        "Supports clearer-looking skin",
+        "Helps improve To Reduce Pigmentation"
+      ],
+      "ingredients": "Vitamin C, Niacinamide, Hyaluronic Acid,Tranexamic,4-N-Butyresorcinol,Alpha Arbutin And Tyrostat",
+      "how_to_use": "Apply as directed on clean skin.",
+      "routine_slot": "AM & PM (Always pair with SPF 50 in AM)",
+      "target_concerns": [
+        "Pigmentation",
+        "Dark Spots",
+        "Post-Acne Marks",
+        "Uneven Skin Tone"
+      ],
+      "suitable_for": "All skin types dealing with tanning, uneven tone, or lingering blemish marks.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/onzM8Yve.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Golden-hour sandstone hero with warm sculpted sunbeam shadow",
+          "buyer_doubt_solved": "Evokes luminous clarity and radiant even skin tone",
+          "alt_text": "Hanovia Dark Spot & Pigmentation Face Serum on sunlit golden sandstone"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/ndk48tB7.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "White ceramic tasting spoon holding a luminous serum drop",
+          "buyer_doubt_solved": "Showcases pure, refined viscosity with zero artificial dyes or stickiness",
+          "alt_text": "Close-up of Hanovia Dark Spot Serum drop resting on a white ceramic spoon"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Guw84hYE.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Radiant Indian woman smiling in natural morning window light",
+          "buyer_doubt_solved": "Shows natural, healthy glow on real Indian skin (no over-retouched filters)",
+          "alt_text": "Indian woman with glowing even-toned skin holding Hanovia Dark Spot Serum by a bright window"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/D1tCfYRR.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit travertine vanity with amber glass shadow and brass ring dish",
+          "buyer_doubt_solved": "Positions the bottle as a chic vanity staple worth displaying",
+          "alt_text": "Hanovia Dark Spot Serum on a sunlit travertine vanity beside a brass dish"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/u3GHHiz3.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Close-up of Indian fingertips gently patting glowing serum onto cheek",
+          "buyer_doubt_solved": "Demonstrates proper gentle patting application and instant dewy finish",
+          "alt_text": "Close-up of fingertips patting Hanovia Dark Spot Serum onto sunlit cheek"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1792733732991-a2c5d61d-2a22-43a4-8e15-195e308dfd06-1000201195.png",
+          "alt_text": "Hanovia Face Serum for Acne",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235654534-fff86491-7f28-4fbb-a975-810a37169ef0-1000212379.png",
+          "alt_text": "Hanovia Face Serum for Acne",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235656485-eda193ea-da43-4640-abb2-4a6aec11f4f2-1000212388.png",
+          "alt_text": "Hanovia Face Serum for Acne",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235657945-59d0032e-25c4-4b4c-8c16-6b1ed0d0f3fd-1000212389.png",
+          "alt_text": "Hanovia Face Serum for Acne",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235659112-9c620a5e-3c91-4d72-8c2b-32239646f85e-1000212406.png",
+          "alt_text": "Hanovia Face Serum for Acne",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "pairing_reason": "Locks in brightening progress by blocking melanin-triggering UV rays"
+          },
+          {
+            "sku": "HNV-SKN-008",
+            "slug": "glutathione-face-cleanser",
+            "recommended_clean_slug": "glutathione-face-cleanser",
+            "name": "Hanovia Glutathione Face Cleanser",
+            "selling_price_inr": 579,
+            "pairing_reason": "Prepares dull skin with a gentle glow-boosting wash"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "Complete 5-step pigmentation & even-tone system"
+          },
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "recommendation_reason": "Adds plump glass-skin moisture over your brightening serum"
+          },
+          {
+            "sku": "HNV-SKN-009",
+            "slug": "vitamin-c-face-wash",
+            "recommended_clean_slug": "vitamin-c-face-wash",
+            "name": "Hanovia Vitamin C Face Wash",
+            "selling_price_inr": 579,
+            "recommendation_reason": "Everyday radiance cleanser to start your AM routine"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Sneha Patil",
+          "city": "Mumbai",
+          "rating": 5,
+          "date": "2026-11-21",
+          "title": "Faded my old cheek marks noticeably",
+          "body": "Had stubborn dark spots around my mouth and cheeks after summer travel. Used this every morning under sunscreen and by week 4 even my sister asked what I changed.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Aarti Choudhary",
+          "city": "Jaipur",
+          "rating": 5,
+          "date": "2026-12-03",
+          "title": "Lightweight and doesn't oxidize in the bottle",
+          "body": "Unlike other Vitamin C/dark spot serums that turn brown in 2 weeks, this stayed fresh and absorbs in seconds without making my face sweaty.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Pallavi Ghosh",
+          "city": "Kolkata",
+          "rating": 4,
+          "date": "2026-12-12",
+          "title": "Steady glow, zero irritation",
+          "body": "Very comfortable on combination skin. Dark spots took about a month to lighten, which actually felt more realistic and safe than harsh bleaching creams.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Face Serum For Pigmentation & Dark Spot (30ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Face Serum For Pigmentation & Dark Spot at ₹1,127 (inclusive of all taxes). High-clarity brightening serum engineered to fade stubborn Indian sun tan, melasma patches, and post-acne dark spots.",
+        "keywords": [
+          "Hanovia Face Serum For Pigmentation & Dark Spot",
+          "Hanovia Skin",
+          "Pigmentation",
+          "Dark Spots",
+          "Post-Acne Marks",
+          "Uneven Skin Tone",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live homepage hero banner for this serum displayed an acne/open-pores subtitle; ensure new site binds strictly to pigmentation/dark-spot copy."
+      ],
+      "priceAmount": 1127,
+      "priceCurrency": "INR",
+      "title": "Hanovia Face Serum For Pigmentation & Dark Spot",
+      "imageUrl": "https://iili.io/onzM8Yve.png",
+      "images": [
+        "https://iili.io/onzM8Yve.png",
+        "https://iili.io/ndk48tB7.png",
+        "https://iili.io/Guw84hYE.png",
+        "https://iili.io/D1tCfYRR.png",
+        "https://iili.io/u3GHHiz3.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1792733732991-a2c5d61d-2a22-43a4-8e15-195e308dfd06-1000201195.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235654534-fff86491-7f28-4fbb-a975-810a37169ef0-1000212379.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235656485-eda193ea-da43-4640-abb2-4a6aec11f4f2-1000212388.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235657945-59d0032e-25c4-4b4c-8c16-6b1ed0d0f3fd-1000212389.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/dbc4079c-8cc6-4482-8883-df18b52320e2/1794235659112-9c620a5e-3c91-4d72-8c2b-32239646f85e-1000212406.png"
+      ],
+      "price": 1127,
+      "handle": "dark-spot-face-serum",
+      "variants": [
+        {
+          "id": "HNV-SKN-005",
+          "sku": "HNV-SKN-005",
+          "title": "30ml",
+          "priceAmount": 1127,
+          "priceCurrency": "INR",
+          "price": 1127,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/onzM8Yve.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-HAR-006",
+      "slug": "hair-growth-serum",
+      "recommended_clean_slug": "hair-growth-serum",
+      "name": "Hanovia Advance Hair Regrowth Serum",
+      "raw_live_name": "Hanovia Advance Hair Regrowth Serum",
+      "product_page_url": "https://hanoviaofficial.com/#/p/hair-growth-serum",
+      "item_type": "single",
+      "category": "Hair",
+      "selling_price_inr": 1263,
+      "formatted_price": "₹1,263",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "60ml",
+      "short_positioning_tagline": "Non-greasy, water-light scalp regrowth spray designed for daily Indian hair-fall control without weighing roots down.",
+      "description": "Advance hair regrowth serum for stronger-looking hair and healthier-looking scalp.",
+      "benefits": [
+        "Helps reduce hair fall",
+        "Stimulates new hair growth",
+        "Strengthens hair roots",
+        "Nourishes scalp",
+        "Suitable for men and women"
+      ],
+      "ingredients": "Redensyl, Anagain, Procapil, Caffeine, Natural Active Complex",
+      "how_to_use": "Apply to the scalp as directed on the product.",
+      "routine_slot": "PM (Daily leave-in scalp spray; no wash-off needed)",
+      "target_concerns": [
+        "Hair Thinning",
+        "Excessive Hair Fall",
+        "Receding Hairline",
+        "Weak Roots"
+      ],
+      "suitable_for": "Men and women experiencing seasonal or stress-related hair thinning and shedding.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/Tw2RKQpG.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Dark basalt stone hero with dramatic clinical gold rim light",
+          "buyer_doubt_solved": "Communicates high-potency trichology science that justifies ₹1,263 value",
+          "alt_text": "Hanovia Advance Hair Regrowth Serum on dark basalt stone with clinical rim lighting"
+        },
+        {
+          "order": 2,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/pj8cyCbK.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Fine water-based micro-mist spray macro against dark backdrop",
+          "buyer_doubt_solved": "Solves the #1 buyer fear: proves it is water-light and non-oily, not sticky",
+          "alt_text": "Macro shot of fine water-based mist spraying from Hanovia Hair Regrowth Serum"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/b9NmzJAB.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian man applying targeted spray along parted hairline in mirror",
+          "buyer_doubt_solved": "Shows exact root-level application for receding hairlines and crown thinning",
+          "alt_text": "Indian man applying Hanovia Hair Regrowth Serum along his parted hairline in a mirror"
+        },
+        {
+          "order": 4,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/KY4NuZLb.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman combing thick, healthy dark hair at wooden dresser",
+          "buyer_doubt_solved": "Appeals equally to female buyers dealing with widening hair parts and shedding",
+          "alt_text": "Indian woman brushing thick dark hair at a wooden dresser with Hanovia Hair Regrowth Serum"
+        },
+        {
+          "order": 5,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/pgtF7JGh.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Unisex travertine flatlay with silicone scalp brush and tortoise comb",
+          "buyer_doubt_solved": "Reinforces daily 2-minute scalp massage habit for best regrowth results",
+          "alt_text": "Hanovia Hair Regrowth Serum flatlay on travertine with scalp massager and comb"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/86d91484-613d-4f02-8ab8-863ab601758c/1795334144816-42bee236-5b2a-422e-b9ac-0c7ebb96c9eb-1000219675.png",
+          "alt_text": "Hanovia Advance Hair Regrowth Serum",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-011",
+            "slug": "anti-dandruff-shampoo",
+            "recommended_clean_slug": "anti-dandruff-shampoo",
+            "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+            "selling_price_inr": 673,
+            "pairing_reason": "Keeps scalp follicles clear so the regrowth serum absorbs better"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "pairing_reason": "Weekly pre-wash herbal nourishment to complement daily scalp serum"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-013",
+            "slug": "complete-hair-care-kit",
+            "recommended_clean_slug": "complete-hair-care-kit",
+            "name": "Complete Hair Care Kit",
+            "selling_price_inr": 3372,
+            "recommendation_reason": "Full 4-step Oil + Shampoo + Conditioner + Regrowth Serum system"
+          },
+          {
+            "sku": "HNV-HAR-012",
+            "slug": "hair-conditioner",
+            "recommended_clean_slug": "hair-conditioner",
+            "name": "Hanovia Glow Hair Conditioner",
+            "selling_price_inr": 763,
+            "recommendation_reason": "Prevents breakage along hair lengths while serum works at roots"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "recommendation_reason": "Traditional Ayurvedic herbal oil for weekend champi"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Vikramaditya Rao",
+          "city": "Hyderabad",
+          "rating": 5,
+          "date": "2026-11-16",
+          "title": "Not oily at all—can wear it to office",
+          "body": "I hated applying oil every night because it ruins pillow covers. This spray dries in 2 minutes like water. After 5 weeks, hair fall in the shower drain has clearly come down.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Megha Joshi",
+          "city": "Pune",
+          "rating": 5,
+          "date": "2026-12-04",
+          "title": "Seeing baby hairs near my temples",
+          "body": "My hair part was widening after moving to a city with hard water. Been using this every night with a 2-minute scalp massage and I can actually spot small baby hairs now.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Arjun Nair",
+          "city": "Bengaluru",
+          "rating": 4,
+          "date": "2026-12-13",
+          "title": "Good spray nozzle, lasts about a month",
+          "body": "Spray reaches the scalp easily without wasting product on hair strands. No itching or flaking, which I used to get with harsher pharmacy lotions.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Advance Hair Regrowth Serum (60ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Advance Hair Regrowth Serum at ₹1,263 (inclusive of all taxes). Non-greasy, water-light scalp regrowth spray designed for daily Indian hair-fall control without weighing roots down.",
+        "keywords": [
+          "Hanovia Advance Hair Regrowth Serum",
+          "Hanovia Hair",
+          "Hair Thinning",
+          "Excessive Hair Fall",
+          "Receding Hairline",
+          "Weak Roots",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site only has 1 original product photo; generated 5-shot gallery fills all PDP angles."
+      ],
+      "priceAmount": 1263,
+      "priceCurrency": "INR",
+      "title": "Hanovia Advance Hair Regrowth Serum",
+      "imageUrl": "https://iili.io/Tw2RKQpG.png",
+      "images": [
+        "https://iili.io/Tw2RKQpG.png",
+        "https://iili.io/pj8cyCbK.png",
+        "https://iili.io/b9NmzJAB.png",
+        "https://iili.io/KY4NuZLb.png",
+        "https://iili.io/pgtF7JGh.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/86d91484-613d-4f02-8ab8-863ab601758c/1795334144816-42bee236-5b2a-422e-b9ac-0c7ebb96c9eb-1000219675.png"
+      ],
+      "price": 1263,
+      "handle": "hair-growth-serum",
+      "variants": [
+        {
+          "id": "HNV-HAR-006",
+          "sku": "HNV-HAR-006",
+          "title": "60ml",
+          "priceAmount": 1263,
+          "priceCurrency": "INR",
+          "price": 1263,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/Tw2RKQpG.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-007",
+      "slug": "pdrn-pink-collagen-cream",
+      "recommended_clean_slug": "pdrn-pink-collagen-cream",
+      "name": "PDRN Pink Collagen Capsule Cream",
+      "raw_live_name": "PDRN Pink Collagen Capsule Cream",
+      "product_page_url": "https://hanoviaofficial.com/#/p/pdrn-pink-collagen-cream",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 1399,
+      "formatted_price": "₹1,399",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "50g (jar prints 55gm)",
+      "short_positioning_tagline": "Korean-inspired pink collagen capsule cream suspended in a cooling gel—delivers bouncy glass-skin hydration without heaviness.",
+      "description": "PDRN pink collagen capsule cream for deep hydration, pigmentation, dark spots and a glossy-looking complexion.",
+      "benefits": [
+        "Deep hydration",
+        "Helps improve the appearance of pigmentation and dark spots",
+        "Supports a glossy-looking complexion"
+      ],
+      "ingredients": "PDRN, Marine Collagen, Niacinamide, Hyaluronic Acid, Centella Asiatica, Sakura Extract",
+      "how_to_use": "Apply to cleansed skin as directed.",
+      "routine_slot": "AM & PM (Moisturizer & glass-skin barrier seal)",
+      "target_concerns": [
+        "Dehydration",
+        "Dull Tired Skin",
+        "Loss of Elasticity",
+        "Compromised Barrier"
+      ],
+      "suitable_for": "All skin types wanting plump, dewy Korean glass-skin hydration in Indian weather.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/Sh5a14Ct.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Open jar on travertine revealing translucent pink collagen pearls",
+          "buyer_doubt_solved": "Immediately showcases the signature Korean capsule-in-gel texture that justifies ₹1,399 flagship pricing",
+          "alt_text": "Open jar of Hanovia PDRN Pink Collagen Capsule Cream showing pink capsules in clear gel on travertine"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Ncb5ZPwC.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Gold cosmetic spatula scooping pink capsules onto a glass tray",
+          "buyer_doubt_solved": "Shows how capsules burst cleanly into the gel on application for custom hydration",
+          "alt_text": "Gold spatula scooping pink collagen capsules from Hanovia PDRN Cream onto a glass tray"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/VBTu3Zj2.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman applying cream in mirror with luminous glass-skin finish",
+          "buyer_doubt_solved": "Demonstrates aspirational Korean glass-skin radiance on Indian complexion",
+          "alt_text": "Indian woman applying Hanovia PDRN Pink Collagen Cream at a mirror with dewy skin"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/6gVXqH1W.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cozy oak bedside night ritual with silk sleep mask and soft lamp",
+          "buyer_doubt_solved": "Positions the jar as an indulgent nightly luxury treat",
+          "alt_text": "Hanovia PDRN Pink Collagen Cream jar on an oak nightstand beside a silk sleep mask"
+        },
+        {
+          "order": 5,
+          "shot_role": "editorial_luxury",
+          "is_primary_hero": false,
+          "url": "https://iili.io/xrcChEFv.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Champagne-blush silk studio hero highlighting gift-worthy jar design",
+          "buyer_doubt_solved": "Reinforces flagship prestige and gifting appeal",
+          "alt_text": "Hanovia PDRN Pink Collagen Capsule Cream styled on champagne-blush silk fabric"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1793964403123-6be98313-45a4-4ff8-b67f-909bd7b23a22-1000210213.png",
+          "alt_text": "PDRN Pink Collagen Capsule Cream",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226294446-523e695a-7b58-4287-8a59-cb0a191dc72f-1000212214.png",
+          "alt_text": "PDRN Pink Collagen Capsule Cream",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226296932-7559c3d9-8f76-4f73-8a84-2d8bafcd7bf7-1000212215.png",
+          "alt_text": "PDRN Pink Collagen Capsule Cream",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226297853-a8d0b9a6-ebd1-4adb-b37a-afc0949054ac-1000212216.png",
+          "alt_text": "PDRN Pink Collagen Capsule Cream",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226298716-986e4c9d-97c7-4b04-9c21-03a9e9349ab4-1000212217.png",
+          "alt_text": "PDRN Pink Collagen Capsule Cream",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-003",
+            "slug": "anti-aging-face-serum",
+            "recommended_clean_slug": "anti-aging-face-serum",
+            "name": "Hanovia Anti-Aging Face Serum",
+            "selling_price_inr": 1179,
+            "pairing_reason": "Locks in evening anti-aging serum for overnight bounce"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Pairs with brightening serum for radiant, even-toned glow"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "Includes this flagship cream in a complete 4-step routine"
+          },
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "Full 5-step brightening and glass-skin kit"
+          },
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "recommendation_reason": "Daytime SPF 50 that layers smoothly over this cream"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Rhea Kapoor",
+          "city": "Gurgaon",
+          "rating": 5,
+          "date": "2026-11-22",
+          "title": "Feels like a ₹3,500 K-beauty cream",
+          "body": "The pink capsules actually melt into the clear gel as soon as you rub them between your fingers. My skin stays plump all night under AC without feeling sticky at all.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Ishita Sen",
+          "city": "Kolkata",
+          "rating": 5,
+          "date": "2026-12-05",
+          "title": "Obsessed with the texture and morning glow",
+          "body": "You can take more gel on humid days and an extra pink pearl when skin feels dry. Gives a proper healthy bounce without breaking out my combination skin.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Divya Reddy",
+          "city": "Hyderabad",
+          "rating": 5,
+          "date": "2026-12-14",
+          "title": "Gifted one to my sister too",
+          "body": "Packaging looks super classy on the dressing table and a little goes a long way. Halfway through my first jar and my dry patches near the mouth are completely gone.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "PDRN Pink Collagen Capsule Cream (50g (jar prints 55gm)) | Hanovia Official",
+        "meta_description": "Shop PDRN Pink Collagen Capsule Cream at ₹1,399 (inclusive of all taxes). Korean-inspired pink collagen capsule cream suspended in a cooling gel—delivers bouncy glass-skin hydration without heaviness.",
+        "keywords": [
+          "PDRN Pink Collagen Capsule Cream",
+          "Hanovia Skin",
+          "Dehydration",
+          "Dull Tired Skin",
+          "Loss of Elasticity",
+          "Compromised Barrier",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live web copy lists 50g while the physical jar label prints 55gm; keep note visible for transparency."
+      ],
+      "priceAmount": 1399,
+      "priceCurrency": "INR",
+      "title": "PDRN Pink Collagen Capsule Cream",
+      "imageUrl": "https://iili.io/Sh5a14Ct.png",
+      "images": [
+        "https://iili.io/Sh5a14Ct.png",
+        "https://iili.io/Ncb5ZPwC.png",
+        "https://iili.io/VBTu3Zj2.png",
+        "https://iili.io/6gVXqH1W.png",
+        "https://iili.io/xrcChEFv.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1793964403123-6be98313-45a4-4ff8-b67f-909bd7b23a22-1000210213.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226294446-523e695a-7b58-4287-8a59-cb0a191dc72f-1000212214.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226296932-7559c3d9-8f76-4f73-8a84-2d8bafcd7bf7-1000212215.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226297853-a8d0b9a6-ebd1-4adb-b37a-afc0949054ac-1000212216.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/a7f0fac6-c1a1-4a11-acec-fcc05cdb5f0f/1794226298716-986e4c9d-97c7-4b04-9c21-03a9e9349ab4-1000212217.png"
+      ],
+      "price": 1399,
+      "handle": "pdrn-pink-collagen-cream",
+      "variants": [
+        {
+          "id": "HNV-SKN-007",
+          "sku": "HNV-SKN-007",
+          "title": "50g",
+          "priceAmount": 1399,
+          "priceCurrency": "INR",
+          "price": 1399,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/Sh5a14Ct.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-008",
+      "slug": "glutathione-face-cleanser",
+      "recommended_clean_slug": "glutathione-face-cleanser",
+      "name": "Hanovia Glutathione Face Cleanser",
+      "raw_live_name": "Hanovia Glutathione Face Cleanser",
+      "product_page_url": "https://hanoviaofficial.com/#/p/glutathione-face-cleanser",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 579,
+      "formatted_price": "₹579",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "100ml",
+      "short_positioning_tagline": "Creamy, non-stripping glutathione cleanser that lifts pollution and sunscreen while leaving skin visibly fresher and softer.",
+      "description": "Glutathione face cleanser for cleansing, purification, hydration and brightening.",
+      "benefits": [
+        "Cleanses",
+        "Purifies",
+        "Hydrates",
+        "Brightens"
+      ],
+      "ingredients": "Glutathione, Vitamin C, Hyaluronic Acid, Aloe Vera Gel, Green Tea Extract",
+      "how_to_use": "Massage onto damp skin and rinse. Use as directed on the product.",
+      "routine_slot": "AM & PM (Step 1: Gentle brightening cleanse)",
+      "target_concerns": [
+        "Dullness",
+        "Pollution Buildup",
+        "Uneven Tone",
+        "Post-Wash Tightness"
+      ],
+      "suitable_for": "Normal, dry, combination, and sensitive skin looking for a gentle brightening wash.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/QaNWm5tq.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Luminous pearl stone hero with calm clear water ripples",
+          "buyer_doubt_solved": "Signals pure, radiant cleansing without harsh chemical squeakiness",
+          "alt_text": "Hanovia Glutathione Face Cleanser on pearl stone surrounded by clear water ripples"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Rq1kNubz.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cushiony creamy-white micro-foam lather in an Indian palm",
+          "buyer_doubt_solved": "Proves rich, gentle micro-lather that cleanses without drying out skin",
+          "alt_text": "Creamy white micro-foam of Hanovia Glutathione Face Cleanser in an Indian palm"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/WF6E3ayc.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman smiling in bright morning bathroom with fresh foam glow",
+          "buyer_doubt_solved": "Shows joyful, refreshing everyday use and soft post-wash finish",
+          "alt_text": "Indian woman washing her face with Hanovia Glutathione Face Cleanser in a bright bathroom"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/b1dR9Xfr.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Travertine shower ledge with neatly rolled waffle washcloth",
+          "buyer_doubt_solved": "Demonstrates clean, spa-grade bathroom shelf presence",
+          "alt_text": "Hanovia Glutathione Face Cleanser on a travertine shower ledge with a waffle towel"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/J26y3DZZ.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Pearlescent cleanser gel swirl on frosted glass slab",
+          "buyer_doubt_solved": "Highlights premium pearlescent formulation quality at ₹579",
+          "alt_text": "Macro swirl of pearlescent Hanovia Glutathione Face Cleanser on frosted glass"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/35455b4a-72ab-4b70-bc63-96963acb1170/1796403006199-953a9899-99f3-483a-a1c3-0d6a897cac3b-1000226316.png",
+          "alt_text": "Hanovia Glutathione Face Cleanser",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Follows cleanly to target pigmentation and dullness"
+          },
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "pairing_reason": "Seals in post-cleanse softness and hydration"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-SKN-009",
+            "slug": "vitamin-c-face-wash",
+            "recommended_clean_slug": "vitamin-c-face-wash",
+            "name": "Hanovia Vitamin C Face Wash",
+            "selling_price_inr": 579,
+            "recommendation_reason": "Gel-based citrus-fresh cleanser alternative for oilier skin"
+          },
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "5-step brightening kit that includes this cleanser"
+          },
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "recommendation_reason": "Essential morning protection after brightening cleanse"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Neha Tiwari",
+          "city": "Bhopal",
+          "rating": 5,
+          "date": "2026-11-17",
+          "title": "Zero tightness after washing",
+          "body": "My cheeks always used to feel stretchy after face wash in winter. This cleans off my daily sunscreen nicely and leaves skin soft and bright.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Preeti Deshpande",
+          "city": "Surat",
+          "rating": 4,
+          "date": "2026-12-01",
+          "title": "Mild fragrance and creamy foam",
+          "body": "Only need a pea-sized drop so the 100ml tube lasts quite long. Face looks noticeably less dull right after coming home from dusty traffic.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Komal Arora",
+          "city": "Ludhiana",
+          "rating": 5,
+          "date": "2026-12-11",
+          "title": "Much gentler than drugstore brightening washes",
+          "body": "Been pairing it with the dark spot serum for 3 weeks. No dryness around the nose and feels very premium for ₹579.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Glutathione Face Cleanser (100ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Glutathione Face Cleanser at ₹579 (inclusive of all taxes). Creamy, non-stripping glutathione cleanser that lifts pollution and sunscreen while leaving skin visibly fresher and softer.",
+        "keywords": [
+          "Hanovia Glutathione Face Cleanser",
+          "Hanovia Skin",
+          "Dullness",
+          "Pollution Buildup",
+          "Uneven Tone",
+          "Post-Wash Tightness",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site only has 1 original product photo; generated 5-shot gallery fills all PDP angles."
+      ],
+      "priceAmount": 579,
+      "priceCurrency": "INR",
+      "title": "Hanovia Glutathione Face Cleanser",
+      "imageUrl": "https://iili.io/QaNWm5tq.png",
+      "images": [
+        "https://iili.io/QaNWm5tq.png",
+        "https://iili.io/Rq1kNubz.png",
+        "https://iili.io/WF6E3ayc.png",
+        "https://iili.io/b1dR9Xfr.png",
+        "https://iili.io/J26y3DZZ.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/35455b4a-72ab-4b70-bc63-96963acb1170/1796403006199-953a9899-99f3-483a-a1c3-0d6a897cac3b-1000226316.png"
+      ],
+      "price": 579,
+      "handle": "glutathione-face-cleanser",
+      "variants": [
+        {
+          "id": "HNV-SKN-008",
+          "sku": "HNV-SKN-008",
+          "title": "100ml",
+          "priceAmount": 579,
+          "priceCurrency": "INR",
+          "price": 579,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/QaNWm5tq.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-SKN-009",
+      "slug": "vitamin-c-face-wash",
+      "recommended_clean_slug": "vitamin-c-face-wash",
+      "name": "Hanovia Vitamin C Face Wash",
+      "raw_live_name": "Hanovia Vitamin C Face Wash",
+      "product_page_url": "https://hanoviaofficial.com/#/p/vitamin-c-face-wash",
+      "item_type": "single",
+      "category": "Skin",
+      "selling_price_inr": 579,
+      "formatted_price": "₹579",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "100ml",
+      "short_positioning_tagline": "Crisp, daily Vitamin C gel face wash that cuts through morning oil and city grime without stripping moisture.",
+      "description": "Vitamin C face wash for deep cleansing, brightening and oil control.",
+      "benefits": [
+        "Deeply cleanses",
+        "Brightens skin",
+        "Controls oil",
+        "Suitable for all skin types"
+      ],
+      "ingredients": "Vitamin C",
+      "how_to_use": "Massage onto wet face and rinse. Use as directed on the product.",
+      "routine_slot": "AM & PM (Step 1: Refreshing daily cleanse)",
+      "target_concerns": [
+        "Excess Oil",
+        "Morning Dullness",
+        "Dust & Sweat Buildup",
+        "Tired Skin"
+      ],
+      "suitable_for": "Men and women; normal, oily, and combination skin.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/m82MpD7v.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit warm sandstone hero with fresh water droplets and subtle citrus peel",
+          "buyer_doubt_solved": "Conveys crisp morning energy and Vitamin C freshness in an elevated editorial style",
+          "alt_text": "Hanovia Vitamin C Face Wash on warm sandstone with water droplets and citrus accents"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Cwke2aU1.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian hands working up a clean, refreshing gel lather at a sink",
+          "buyer_doubt_solved": "Shows real everyday lathering experience—fresh, light, and easy to rinse",
+          "alt_text": "Hands creating light gel lather with Hanovia Vitamin C Face Wash at a bathroom sink"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/jbJTSLWL.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Young Indian man patting fresh, clean face with a crisp white towel",
+          "buyer_doubt_solved": "Highlights unisex appeal and clean, non-dry post-wash feel",
+          "alt_text": "Young Indian man patting his face dry with a white towel next to Hanovia Vitamin C Face Wash"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/z4xMNdrq.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit modern bathroom sink beside brushed chrome faucet",
+          "buyer_doubt_solved": "Real-home context showing how clean and modern the packaging looks daily",
+          "alt_text": "Hanovia Vitamin C Face Wash standing on a sunlit bathroom sink counter"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/kZsjvgBy.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Misted water-bead macro on travertine plinth",
+          "buyer_doubt_solved": "Reinforces hydration-respecting freshness and clean rinsing",
+          "alt_text": "Macro shot of Hanovia Vitamin C Face Wash on travertine with fine mist droplets"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/06f21109-a89c-4540-adc3-8c49708735ce/1796401882643-433c5a28-2ae7-4aa3-8a16-35843bd40dc8-1000226295.png",
+          "alt_text": "Hanovia Vitamin C Face Wash",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SUN-002",
+            "slug": "hybrid-sunscreen-spf50",
+            "recommended_clean_slug": "hybrid-sunscreen-spf50",
+            "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 679,
+            "pairing_reason": "Ideal 2-step morning routine for busy schedules"
+          },
+          {
+            "sku": "HNV-SKN-004",
+            "slug": "acne care",
+            "recommended_clean_slug": "acne-pores-face-serum",
+            "name": "Hanovia Acne & Pores Face Serum",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Keeps pores clear before applying acne treatment serum"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-SKN-008",
+            "slug": "glutathione-face-cleanser",
+            "recommended_clean_slug": "glutathione-face-cleanser",
+            "name": "Hanovia Glutathione Face Cleanser",
+            "selling_price_inr": 579,
+            "recommendation_reason": "Creamier brightening cleanser option for drier skin"
+          },
+          {
+            "sku": "HNV-KIT-015",
+            "slug": "acne-care-kit",
+            "recommended_clean_slug": "acne-care-kit",
+            "name": "Acne Care Kit",
+            "selling_price_inr": 2385,
+            "recommendation_reason": "Includes this face wash with Acne Serum and Hybrid SPF"
+          },
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "4-step kit starting with this daily Vitamin C cleanser"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Karan Mehta",
+          "city": "Mumbai",
+          "rating": 5,
+          "date": "2026-11-14",
+          "title": "Super refreshing after gym or commute",
+          "body": "Cleans off sweat and grease in one wash without making my face feel dry like charcoal face washes do. Mild fresh scent that isn't overpowering.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Shruti Bhardwaj",
+          "city": "Jaipur",
+          "rating": 5,
+          "date": "2026-11-28",
+          "title": "Clean everyday staple",
+          "body": "Been using it twice a day for a month. Doesn't irritate my cheeks and pairs really well with the Hanovia serums. Great value at ₹579.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Ankit Verma",
+          "city": "Noida",
+          "rating": 4,
+          "date": "2026-12-09",
+          "title": "Good lather, rinses off fast",
+          "body": "No slippery residue left behind, which I appreciate when rushing in the morning. Bottle cap closes tightly so I took it on a work trip with zero leaks.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Vitamin C Face Wash (100ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Vitamin C Face Wash at ₹579 (inclusive of all taxes). Crisp, daily Vitamin C gel face wash that cuts through morning oil and city grime without stripping moisture.",
+        "keywords": [
+          "Hanovia Vitamin C Face Wash",
+          "Hanovia Skin",
+          "Excess Oil",
+          "Morning Dullness",
+          "Dust & Sweat Buildup",
+          "Tired Skin",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site only has 1 original product photo; generated 5-shot gallery fills all PDP angles."
+      ],
+      "priceAmount": 579,
+      "priceCurrency": "INR",
+      "title": "Hanovia Vitamin C Face Wash",
+      "imageUrl": "https://iili.io/m82MpD7v.png",
+      "images": [
+        "https://iili.io/m82MpD7v.png",
+        "https://iili.io/Cwke2aU1.png",
+        "https://iili.io/jbJTSLWL.png",
+        "https://iili.io/z4xMNdrq.png",
+        "https://iili.io/kZsjvgBy.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/06f21109-a89c-4540-adc3-8c49708735ce/1796401882643-433c5a28-2ae7-4aa3-8a16-35843bd40dc8-1000226295.png"
+      ],
+      "price": 579,
+      "handle": "vitamin-c-face-wash",
+      "variants": [
+        {
+          "id": "HNV-SKN-009",
+          "sku": "HNV-SKN-009",
+          "title": "100ml",
+          "priceAmount": 579,
+          "priceCurrency": "INR",
+          "price": 579,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/m82MpD7v.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-HAR-010",
+      "slug": "jadibuti-hair-oil",
+      "recommended_clean_slug": "jadibuti-hair-oil",
+      "name": "Hanovia Jadibuti Hair Oil",
+      "raw_live_name": "Hanovia Jadibuti Hair Oil",
+      "product_page_url": "https://hanoviaofficial.com/#/p/jadibuti-hair-oil",
+      "item_type": "single",
+      "category": "Hair",
+      "selling_price_inr": 673,
+      "formatted_price": "₹673",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "200ml",
+      "short_positioning_tagline": "Modern Ayurvedic herbal infusion that delivers deep traditional champi nourishment without sticky, hard-to-wash greasiness.",
+      "description": "Jadibuti hair oil enriched with 21 natural herbs for traditional hair care.",
+      "benefits": [
+        "Nourishes hair and scalp",
+        "Strengthens hair",
+        "Helps revive natural-looking hair",
+        "For all hair types"
+      ],
+      "ingredients": "Amla, Bhringraj, Jatamansi, Neem, Shatavari, Shankhpushpi, Brahmi, Aloe Vera, Sesame Oil, Coconut, Almond, Lavender and other herbs",
+      "how_to_use": "Massage into scalp and hair as directed on the product.",
+      "routine_slot": "Pre-wash (2-3 times/week; leave 1-2 hrs or overnight)",
+      "target_concerns": [
+        "Dry Brittle Strands",
+        "Weak Roots",
+        "Premature Dullness",
+        "Scalp Dryness"
+      ],
+      "suitable_for": "All Indian hair types—straight, wavy, curly, and chemically treated hair.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/B3xK1HRz.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Warm sandstone Ayurvedic hero surrounded by rosemary, amla, curry leaves & hibiscus",
+          "buyer_doubt_solved": "Grounds traditional Indian Jadibuti authenticity in a modern luxury apothecary aesthetic",
+          "alt_text": "Hanovia Jadibuti Hair Oil bottle on sandstone surrounded by fresh rosemary, amla, curry leaves, and hibiscus"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/vMxgz64a.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Golden herbal oil pouring cleanly into a hammered brass katori bowl",
+          "buyer_doubt_solved": "Proves light, clear golden viscosity—never thick, muddy, or mineral-oil heavy",
+          "alt_text": "Golden Hanovia Jadibuti Hair Oil pouring into a traditional hammered brass katori bowl"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_application",
+          "is_primary_hero": false,
+          "url": "https://iili.io/SPLyTW3Q.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman in sunlit linen kurta enjoying a relaxed Sunday champi ritual",
+          "buyer_doubt_solved": "Taps into cherished Indian hair-oiling culture with elevated calm",
+          "alt_text": "Indian woman in a sunlit room applying Hanovia Jadibuti Hair Oil to her scalp"
+        },
+        {
+          "order": 4,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/pmU9utus.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Glossy, healthy dark hair lengths beside the bottle and a wooden neem comb",
+          "buyer_doubt_solved": "Shows the tangible result: nourished shine and reduced frizz",
+          "alt_text": "Glossy dark Indian hair lengths beside Hanovia Jadibuti Hair Oil and a wooden neem comb"
+        },
+        {
+          "order": 5,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/WSQmaAJT.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Minimalist apothecary shelf with brass dish and dried botanicals",
+          "buyer_doubt_solved": "Signals artisanal herbal craftsmanship worth ₹673 for 200ml",
+          "alt_text": "Hanovia Jadibuti Hair Oil on a wooden apothecary shelf with dried herbs and brass dish"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1792395294240-7d695cbc-e411-454b-9977-7d20de26796f-1000187900.png",
+          "alt_text": "Hanovia Jadibuti Hair Oil",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235687239-7dd2cd04-8a67-4ffc-80cc-f673373be153-1000212411.png",
+          "alt_text": "Hanovia Jadibuti Hair Oil",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235689538-bc165130-ba07-4ecc-b8ec-cc3bd50077b9-1000212412.png",
+          "alt_text": "Hanovia Jadibuti Hair Oil",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235690850-00ce7d49-f572-4dc5-98e6-757e2924d0b1-1000212413.png",
+          "alt_text": "Hanovia Jadibuti Hair Oil",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235692150-30a57a03-4009-4282-ae84-6acf72d07646-1000212414.png",
+          "alt_text": "Hanovia Jadibuti Hair Oil",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-011",
+            "slug": "anti-dandruff-shampoo",
+            "recommended_clean_slug": "anti-dandruff-shampoo",
+            "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+            "selling_price_inr": 673,
+            "pairing_reason": "Washes out oil cleanly in one gentle lather while balancing scalp"
+          },
+          {
+            "sku": "HNV-HAR-006",
+            "slug": "hair-growth-serum",
+            "recommended_clean_slug": "hair-growth-serum",
+            "name": "Hanovia Advance Hair Regrowth Serum",
+            "selling_price_inr": 1263,
+            "pairing_reason": "Use oil pre-wash and serum daily for complete root support"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-013",
+            "slug": "complete-hair-care-kit",
+            "recommended_clean_slug": "complete-hair-care-kit",
+            "name": "Complete Hair Care Kit",
+            "selling_price_inr": 3372,
+            "recommendation_reason": "Full 4-step Indian hair ritual bundle"
+          },
+          {
+            "sku": "HNV-HAR-012",
+            "slug": "hair-conditioner",
+            "recommended_clean_slug": "hair-conditioner",
+            "name": "Hanovia Glow Hair Conditioner",
+            "selling_price_inr": 763,
+            "recommendation_reason": "Locks in post-wash softness and tames frizz"
+          },
+          {
+            "sku": "HNV-HAR-011",
+            "slug": "anti-dandruff-shampoo",
+            "recommended_clean_slug": "anti-dandruff-shampoo",
+            "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+            "selling_price_inr": 673,
+            "recommendation_reason": "Scalp-balancing cleanser to follow your champi"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Sunita Sharma",
+          "city": "Jaipur",
+          "rating": 5,
+          "date": "2026-11-11",
+          "title": "Washes out cleanly in one shampoo",
+          "body": "Smells genuinely herbal like homemade nani-style oil, not artificial perfume. Best part is it feels light on the scalp and doesn't need 3 rounds of shampoo to wash off.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Roshni Nair",
+          "city": "Trivandrum",
+          "rating": 5,
+          "date": "2026-11-27",
+          "title": "Hair feels way softer after 3 uses",
+          "body": "I warm 2 spoons in a small bowl and massage it on Saturday nights. My dry ends look much smoother and tangles while combing have reduced a lot.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Manish Tiwari",
+          "city": "Kanpur",
+          "rating": 4,
+          "date": "2026-12-07",
+          "title": "Good 200ml size, non-sticky feel",
+          "body": "Both me and my wife use it twice a week. Packaging came well-sealed with zero oil leakage during transit.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Jadibuti Hair Oil (200ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Jadibuti Hair Oil at ₹673 (inclusive of all taxes). Modern Ayurvedic herbal infusion that delivers deep traditional champi nourishment without sticky, hard-to-wash greasiness.",
+        "keywords": [
+          "Hanovia Jadibuti Hair Oil",
+          "Hanovia Hair",
+          "Dry Brittle Strands",
+          "Weak Roots",
+          "Premature Dullness",
+          "Scalp Dryness",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site displays placeholder 4.7 (0) rating on catalog cards."
+      ],
+      "priceAmount": 673,
+      "priceCurrency": "INR",
+      "title": "Hanovia Jadibuti Hair Oil",
+      "imageUrl": "https://iili.io/B3xK1HRz.png",
+      "images": [
+        "https://iili.io/B3xK1HRz.png",
+        "https://iili.io/vMxgz64a.png",
+        "https://iili.io/SPLyTW3Q.png",
+        "https://iili.io/pmU9utus.png",
+        "https://iili.io/WSQmaAJT.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1792395294240-7d695cbc-e411-454b-9977-7d20de26796f-1000187900.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235687239-7dd2cd04-8a67-4ffc-80cc-f673373be153-1000212411.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235689538-bc165130-ba07-4ecc-b8ec-cc3bd50077b9-1000212412.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235690850-00ce7d49-f572-4dc5-98e6-757e2924d0b1-1000212413.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/5552da10-3415-4ae4-af03-7c25f86e7e2f/1794235692150-30a57a03-4009-4282-ae84-6acf72d07646-1000212414.png"
+      ],
+      "price": 673,
+      "handle": "jadibuti-hair-oil",
+      "variants": [
+        {
+          "id": "HNV-HAR-010",
+          "sku": "HNV-HAR-010",
+          "title": "200ml",
+          "priceAmount": 673,
+          "priceCurrency": "INR",
+          "price": 673,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/B3xK1HRz.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-HAR-011",
+      "slug": "anti-dandruff-shampoo",
+      "recommended_clean_slug": "anti-dandruff-shampoo",
+      "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+      "raw_live_name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+      "product_page_url": "https://hanoviaofficial.com/#/p/anti-dandruff-shampoo",
+      "item_type": "single",
+      "category": "Hair",
+      "selling_price_inr": 673,
+      "formatted_price": "₹673",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "200ml",
+      "short_positioning_tagline": "Soothing scalp-balance shampoo that clears stubborn flakes and itchiness without turning your hair into dry straw.",
+      "description": "Anti-dandruff and scalp-balance shampoo with a Korean botanical complex.",
+      "benefits": [
+        "Cleanses",
+        "Balances scalp",
+        "Nourishes hair",
+        "Paraben free",
+        "Sulphate free",
+        "No mineral oil"
+      ],
+      "ingredients": "Bergamot, White Jasmine, Tea Tree Oil, Amber-Musk, Cedarwood, Rosemary",
+      "how_to_use": "Massage onto wet hair and scalp, then rinse thoroughly. Use as directed.",
+      "routine_slot": "Wash-day (2-3 times/week; massage into scalp for 1-2 mins)",
+      "target_concerns": [
+        "Dandruff Flakes",
+        "Itchy Scalp",
+        "Oil & Sweat Buildup",
+        "Hard-Water Residue"
+      ],
+      "suitable_for": "Men and women with flaky, itchy, oily, or buildup-prone scalps.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/UVx8FTcs.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cool travertine hero with fresh tea tree leaves and crisp water beads",
+          "buyer_doubt_solved": "Signals cooling scalp relief and clean botanical clarity",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo on cool travertine with tea tree leaves"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/pcg9945t.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Glass dish showing pearlescent gel and airy white lather foam",
+          "buyer_doubt_solved": "Demonstrates gentle, non-harsh cleansing texture",
+          "alt_text": "Close-up of pearlescent Hanovia Anti-Dandruff Shampoo gel and white foam on glass"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/xZjCYbWZ.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian man in black t-shirt checking clean, flake-free hair in mirror",
+          "buyer_doubt_solved": "Directly addresses the black-shirt dandruff confidence test every Indian buyer relates to",
+          "alt_text": "Indian man in a black t-shirt with clean flake-free hair standing at a mirror"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/mkHgBQgr.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Modern shower ledge with silicone scalp scrubber and fresh white towel",
+          "buyer_doubt_solved": "Reinforces proper scalp-massage technique for clearing buildup",
+          "alt_text": "Hanovia Anti-Dandruff Shampoo on a shower ledge with a silicone scalp scrubber"
+        },
+        {
+          "order": 5,
+          "shot_role": "macro_benefit",
+          "is_primary_hero": false,
+          "url": "https://iili.io/zcbrXbpz.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Dynamic crystal-clear water splash macro around the bottle",
+          "buyer_doubt_solved": "Communicates fresh, invigorating scalp reset",
+          "alt_text": "Dynamic water splash macro shot of Hanovia Anti-Dandruff Shampoo bottle"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1792395334289-38a58822-a731-4ebd-8a21-d256561202a7-1000187914.png",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226323053-91ffa5d0-c31d-4e91-a45a-9b7b9cb659d3-1000212225.png",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226325093-c8e28aec-6fbc-4bb7-b70b-40260b26d201-1000212226.png",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226325909-c43e0e58-d19c-4089-8896-c6915eab17d1-1000212227.png",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226326843-bde3ea04-f309-44a4-a4ad-c2a7dd1f0f01-1000212228.png",
+          "alt_text": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-012",
+            "slug": "hair-conditioner",
+            "recommended_clean_slug": "hair-conditioner",
+            "name": "Hanovia Glow Hair Conditioner",
+            "selling_price_inr": 763,
+            "pairing_reason": "Keeps mid-lengths silky while shampoo focuses on scalp clarity"
+          },
+          {
+            "sku": "HNV-HAR-006",
+            "slug": "hair-growth-serum",
+            "recommended_clean_slug": "hair-growth-serum",
+            "name": "Hanovia Advance Hair Regrowth Serum",
+            "selling_price_inr": 1263,
+            "pairing_reason": "Clean, flake-free scalp maximizes nightly regrowth serum absorption"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-013",
+            "slug": "complete-hair-care-kit",
+            "recommended_clean_slug": "complete-hair-care-kit",
+            "name": "Complete Hair Care Kit",
+            "selling_price_inr": 3372,
+            "recommendation_reason": "Save effort with the full 4-piece Hair Care Kit"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "recommendation_reason": "Pre-wash herbal oil to nourish scalp before cleansing"
+          },
+          {
+            "sku": "HNV-HAR-012",
+            "slug": "hair-conditioner",
+            "recommended_clean_slug": "hair-conditioner",
+            "name": "Hanovia Glow Hair Conditioner",
+            "selling_price_inr": 763,
+            "recommendation_reason": "Frizz-control glow conditioner for wash-day softness"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Pranav Deshmukh",
+          "city": "Pune",
+          "rating": 5,
+          "date": "2026-11-20",
+          "title": "Itching stopped by the second wash",
+          "body": "Winter always gives me flaky dandruff and medical shampoos make my hair super rough. This cleared the flakes cleanly and my hair still felt manageable afterwards.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Swati Kulkarni",
+          "city": "Nagpur",
+          "rating": 5,
+          "date": "2026-12-03",
+          "title": "Removes hair oil well without drying scalp",
+          "body": "Has a nice mild cooling feel while washing. Works really well even with hard tap water in our area.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Gaurav Singh",
+          "city": "Gurgaon",
+          "rating": 4,
+          "date": "2026-12-12",
+          "title": "Clean scalp for 3 full days",
+          "body": "Usually my scalp gets greasy and itchy by day 2, especially with helmet use. With this shampoo I easily go 3 days feeling fresh.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Anti-Dandruff & Scalp Balance Shampoo (200ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Anti-Dandruff & Scalp Balance Shampoo at ₹673 (inclusive of all taxes). Soothing scalp-balance shampoo that clears stubborn flakes and itchiness without turning your hair into dry straw.",
+        "keywords": [
+          "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "Hanovia Hair",
+          "Dandruff Flakes",
+          "Itchy Scalp",
+          "Oil & Sweat Buildup",
+          "Hard-Water Residue",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site displays placeholder 4.7 (0) rating on catalog cards."
+      ],
+      "priceAmount": 673,
+      "priceCurrency": "INR",
+      "title": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+      "imageUrl": "https://iili.io/UVx8FTcs.png",
+      "images": [
+        "https://iili.io/UVx8FTcs.png",
+        "https://iili.io/pcg9945t.png",
+        "https://iili.io/xZjCYbWZ.png",
+        "https://iili.io/mkHgBQgr.png",
+        "https://iili.io/zcbrXbpz.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1792395334289-38a58822-a731-4ebd-8a21-d256561202a7-1000187914.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226323053-91ffa5d0-c31d-4e91-a45a-9b7b9cb659d3-1000212225.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226325093-c8e28aec-6fbc-4bb7-b70b-40260b26d201-1000212226.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226325909-c43e0e58-d19c-4089-8896-c6915eab17d1-1000212227.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/cbfc82fe-87be-41fa-9fe8-f3bd76f3fbe0/1794226326843-bde3ea04-f309-44a4-a4ad-c2a7dd1f0f01-1000212228.png"
+      ],
+      "price": 673,
+      "handle": "anti-dandruff-shampoo",
+      "variants": [
+        {
+          "id": "HNV-HAR-011",
+          "sku": "HNV-HAR-011",
+          "title": "200ml",
+          "priceAmount": 673,
+          "priceCurrency": "INR",
+          "price": 673,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/UVx8FTcs.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-HAR-012",
+      "slug": "hair-conditioner",
+      "recommended_clean_slug": "hair-conditioner",
+      "name": "Hanovia Glow Hair Conditioner",
+      "raw_live_name": "Hanovia Glow Hair Conditioner",
+      "product_page_url": "https://hanoviaofficial.com/#/p/hair-conditioner",
+      "item_type": "single",
+      "category": "Hair",
+      "selling_price_inr": 763,
+      "formatted_price": "₹763",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "200ml",
+      "short_positioning_tagline": "Whipped-silk smoothing conditioner that tames Indian monsoon frizz and restores mirror shine without flat, heavy roots.",
+      "description": "Korean botanical complex hair conditioner for naturally beautiful, hydrated hair.",
+      "benefits": [
+        "Restores moisture",
+        "Helps reduce frizz",
+        "For all hair types",
+        "Paraben free",
+        "Sulphate free",
+        "No mineral oil"
+      ],
+      "ingredients": "Coconut Milk, White Jasmine, Vanilla Orchid, Sandalwood, Amber-Musk, Champagne Pearl",
+      "how_to_use": "Apply after shampooing to lengths and ends, then rinse as directed.",
+      "routine_slot": "Wash-day (Apply mid-length to ends for 2-3 mins after shampoo)",
+      "target_concerns": [
+        "Frizz",
+        "Rough Dry Ends",
+        "Tangling & Breakage",
+        "Dull Hair Lengths"
+      ],
+      "suitable_for": "Dry, frizzy, wavy, straight, or heat-styled Indian hair.",
+      "kit_contents": [],
+      "kit_component_sum_inr": null,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/FDqaLv8N.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Warm travertine hero paired with a sculpted whipped-cream conditioner swirl",
+          "buyer_doubt_solved": "Communicates rich, salon-grade smoothness immediately",
+          "alt_text": "Hanovia Glow Hair Conditioner bottle on travertine with a creamy white texture swirl"
+        },
+        {
+          "order": 2,
+          "shot_role": "texture_swatch",
+          "is_primary_hero": false,
+          "url": "https://iili.io/shGsC9zU.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Velvety-rich conditioner dollop resting in an Indian palm",
+          "buyer_doubt_solved": "Shows dense, concentrated slip so buyers know a small amount detangles thick Indian hair",
+          "alt_text": "Velvety dollop of Hanovia Glow Hair Conditioner in an Indian palm"
+        },
+        {
+          "order": 3,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Vpqeiu6b.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Indian woman with frizz-free glossy dark waves in sunlit bedroom",
+          "buyer_doubt_solved": "Displays the natural, bouncy shine outcome without heavy silicone flatness",
+          "alt_text": "Indian woman with glossy frizz-free dark wavy hair in a sunlit bedroom"
+        },
+        {
+          "order": 4,
+          "shot_role": "everyday_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/bJGYwmor.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Spa bath ledge with wide-tooth detangling comb and warm candle",
+          "buyer_doubt_solved": "Reinforces gentle wet-hair detangling routine to cut breakage",
+          "alt_text": "Hanovia Glow Hair Conditioner on a bath ledge beside a wide-tooth comb and candle"
+        },
+        {
+          "order": 5,
+          "shot_role": "editorial_luxury",
+          "is_primary_hero": false,
+          "url": "https://iili.io/ccHvnPea.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Pearl-ivory satin drape with delicate white camellia petals",
+          "buyer_doubt_solved": "Positions the conditioner as an affordable salon-luxury upgrade",
+          "alt_text": "Hanovia Glow Hair Conditioner styled on pearl-ivory satin with white camellia petals"
+        }
+      ],
+      "original_images": [
+        {
+          "order": 1,
+          "role": "original_primary",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465607610-952c83e5-e242-45bc-bca0-d974deb2f5d2-1000213945.png",
+          "alt_text": "Hanovia Glow Hair Conditioner",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 2,
+          "role": "original_gallery_2",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465609920-f3687f87-636f-400d-ba51-d87e494ddafe-1000213946.png",
+          "alt_text": "Hanovia Glow Hair Conditioner",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 3,
+          "role": "original_gallery_3",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465611101-9bb7fbf6-c85e-4d0c-9ea6-c76c64c8f7a6-1000213947.png",
+          "alt_text": "Hanovia Glow Hair Conditioner",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 4,
+          "role": "original_gallery_4",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465612303-e084422c-93e5-407d-a503-3c2cb1163156-1000213950.png",
+          "alt_text": "Hanovia Glow Hair Conditioner",
+          "source": "live_hanovia_supabase"
+        },
+        {
+          "order": 5,
+          "role": "original_gallery_5",
+          "url": "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465613445-227e6ca9-a985-4c57-ae1d-dce5bf26d10e-1000213951.png",
+          "alt_text": "Hanovia Glow Hair Conditioner",
+          "source": "live_hanovia_supabase"
+        }
+      ],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-011",
+            "slug": "anti-dandruff-shampoo",
+            "recommended_clean_slug": "anti-dandruff-shampoo",
+            "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+            "selling_price_inr": 673,
+            "pairing_reason": "Balanced wash-day duo: clean scalp + silky lengths"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "pairing_reason": "Pre-wash nourishment plus post-wash cuticle sealing"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-013",
+            "slug": "complete-hair-care-kit",
+            "recommended_clean_slug": "complete-hair-care-kit",
+            "name": "Complete Hair Care Kit",
+            "selling_price_inr": 3372,
+            "recommendation_reason": "Full 4-step Oil + Shampoo + Conditioner + Regrowth Serum kit"
+          },
+          {
+            "sku": "HNV-HAR-006",
+            "slug": "hair-growth-serum",
+            "recommended_clean_slug": "hair-growth-serum",
+            "name": "Hanovia Advance Hair Regrowth Serum",
+            "selling_price_inr": 1263,
+            "recommendation_reason": "Lightweight root serum to pair with frizz-free lengths"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "recommendation_reason": "Herbal pre-wash oil for deep shine"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Bhavna Parekh",
+          "city": "Ahmedabad",
+          "rating": 5,
+          "date": "2026-11-18",
+          "title": "Detangles thick wavy hair effortlessly",
+          "body": "My hair usually puffs up into a frizzy cloud after air-drying. Leaving this on for 3 minutes made combing so smooth and hair stayed soft even on day 2.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Tanya Chatterjee",
+          "city": "Kolkata",
+          "rating": 5,
+          "date": "2026-12-02",
+          "title": "Salon-like shine without weighing hair down",
+          "body": "Rinses out cleanly so hair still has natural volume at the crown. Smells really subtle and clean.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Rashi Jain",
+          "city": "Indore",
+          "rating": 4,
+          "date": "2026-12-10",
+          "title": "Great pairing with the anti-dandruff shampoo",
+          "body": "Used both together and my hair feels healthier than it has in months. Thick creamy texture so the bottle will easily last 2+ months.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Hanovia Glow Hair Conditioner (200ml) | Hanovia Official",
+        "meta_description": "Shop Hanovia Glow Hair Conditioner at ₹763 (inclusive of all taxes). Whipped-silk smoothing conditioner that tames Indian monsoon frizz and restores mirror shine without flat, heavy roots.",
+        "keywords": [
+          "Hanovia Glow Hair Conditioner",
+          "Hanovia Hair",
+          "Frizz",
+          "Rough Dry Ends",
+          "Tangling & Breakage",
+          "Dull Hair Lengths",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site displays placeholder 4.7 (0) rating on catalog cards."
+      ],
+      "priceAmount": 763,
+      "priceCurrency": "INR",
+      "title": "Hanovia Glow Hair Conditioner",
+      "imageUrl": "https://iili.io/FDqaLv8N.png",
+      "images": [
+        "https://iili.io/FDqaLv8N.png",
+        "https://iili.io/shGsC9zU.png",
+        "https://iili.io/Vpqeiu6b.png",
+        "https://iili.io/bJGYwmor.png",
+        "https://iili.io/ccHvnPea.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465607610-952c83e5-e242-45bc-bca0-d974deb2f5d2-1000213945.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465609920-f3687f87-636f-400d-ba51-d87e494ddafe-1000213946.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465611101-9bb7fbf6-c85e-4d0c-9ea6-c76c64c8f7a6-1000213947.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465612303-e084422c-93e5-407d-a503-3c2cb1163156-1000213950.png",
+        "https://lkztvqybuauzokulmncf.supabase.co/storage/v1/object/public/product-images/3c2e6112-7712-4ab0-be56-403f9b424d1c/1794465613445-227e6ca9-a985-4c57-ae1d-dce5bf26d10e-1000213951.png"
+      ],
+      "price": 763,
+      "handle": "hair-conditioner",
+      "variants": [
+        {
+          "id": "HNV-HAR-012",
+          "sku": "HNV-HAR-012",
+          "title": "200ml",
+          "priceAmount": 763,
+          "priceCurrency": "INR",
+          "price": 763,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/FDqaLv8N.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-KIT-013",
+      "slug": "complete-hair-care-kit",
+      "recommended_clean_slug": "complete-hair-care-kit",
+      "name": "Complete Hair Care Kit",
+      "raw_live_name": "Complete Hair Care Kit",
+      "product_page_url": "https://hanoviaofficial.com/#/p/complete-hair-care-kit",
+      "item_type": "kit",
+      "category": "Kits",
+      "selling_price_inr": 3372,
+      "formatted_price": "₹3,372",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "4-Piece Kit (660ml total: 200ml Oil + 200ml Shampoo + 200ml Conditioner + 60ml Regrowth Serum)",
+      "short_positioning_tagline": "End-to-end 4-step root-to-tip Indian hair system combining Ayurvedic champi, scalp clarity, frizz control, and daily regrowth support.",
+      "description": "4 Hanovia products in one kit: Advance Hair Growth Serum, Anti-Dandruff Scalp Balance Shampoo, Hair Conditioner, Jadibuti Hair Oil.",
+      "benefits": [
+        "Advance Hair Growth Serum — Helps reduce hair fall",
+        "Anti-Dandruff Scalp Balance Shampoo — Cleanses",
+        "Hair Conditioner — Restores moisture",
+        "Jadibuti Hair Oil — Nourishes hair and scalp"
+      ],
+      "ingredients": "Hanovia Anti-Dandruff & Scalp Balance Shampoo: Bergamot, White Jasmine, Tea Tree Oil, Amber-Musk, Cedarwood, Rosemary | Hanovia Glow Hair Conditioner: Coconut Milk, White Jasmine, Vanilla Orchid, Sandalwood, Amber-Musk, Champagne Pearl | Hanovia Jadibuti Hair Oil: Amla, Bhringraj, Jatamansi, Neem, Shatavari, Shankhpushpi, Brahmi, Aloe Vera, Sesame Oil, Coconut, Almond, Lavender and other herbs | Hanovia Advance Hair Regrowth Serum: Redensyl, Anagain, Procapil, Caffeine, Natural Active Complex",
+      "how_to_use": "Advance Hair Growth Serum:\nApply to the scalp as directed on the product.\n\nAnti-Dandruff Scalp Balance Shampoo:\nMassage onto wet hair and scalp, then rinse thoroughly. Use as directed.\n\nHair Conditioner:\nApply after shampooing to lengths and ends, then rinse as directed.\n\nJadibuti Hair Oil:\nMassage into scalp and hair as directed on the product.",
+      "routine_slot": "Full Weekly + Daily Hair System (Pre-wash Oil -> Shampoo -> Conditioner -> Nightly Serum)",
+      "target_concerns": [
+        "Hair Fall",
+        "Dandruff",
+        "Frizz & Dryness",
+        "Thinning Roots"
+      ],
+      "suitable_for": "Men and women wanting a complete, guesswork-free hair routine or a luxury self-care gift.",
+      "kit_contents": [
+        {
+          "sku": "HNV-HAR-011",
+          "slug": "anti-dandruff-shampoo",
+          "recommended_clean_slug": "anti-dandruff-shampoo",
+          "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+          "qty": 1,
+          "individual_price_inr": 673,
+          "net_quantity": "200ml"
+        },
+        {
+          "sku": "HNV-HAR-012",
+          "slug": "hair-conditioner",
+          "recommended_clean_slug": "hair-conditioner",
+          "name": "Hanovia Glow Hair Conditioner",
+          "qty": 1,
+          "individual_price_inr": 763,
+          "net_quantity": "200ml"
+        },
+        {
+          "sku": "HNV-HAR-010",
+          "slug": "jadibuti-hair-oil",
+          "recommended_clean_slug": "jadibuti-hair-oil",
+          "name": "Hanovia Jadibuti Hair Oil",
+          "qty": 1,
+          "individual_price_inr": 673,
+          "net_quantity": "200ml"
+        },
+        {
+          "sku": "HNV-HAR-006",
+          "slug": "hair-growth-serum",
+          "recommended_clean_slug": "hair-growth-serum",
+          "name": "Hanovia Advance Hair Regrowth Serum",
+          "qty": 1,
+          "individual_price_inr": 1263,
+          "net_quantity": "60ml"
+        }
+      ],
+      "kit_component_sum_inr": 3372,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/wWDPvyFb.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "4-bottle tiered travertine architectural hero showing the full hair kit",
+          "buyer_doubt_solved": "Shows all 4 full-size bottles clearly so buyers immediately see ₹3,372 full-size value",
+          "alt_text": "Complete Hair Care Kit 4 full-size bottles arranged on tiered travertine blocks"
+        },
+        {
+          "order": 2,
+          "shot_role": "unboxing_gift",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Sh3iVzDT.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cream-and-gold rigid luxury gift box unboxing with all 4 bottles nestled inside",
+          "buyer_doubt_solved": "Elevates perceived value for gifting and makes buyers proud to pay full price",
+          "alt_text": "Hanovia Complete Hair Care Kit presented inside an open cream-and-gold luxury gift box"
+        },
+        {
+          "order": 3,
+          "shot_role": "routine_lineup",
+          "is_primary_hero": false,
+          "url": "https://iili.io/2mAzLU3F.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Step-by-step 4-bottle lineup on a sunlit modern bathroom counter",
+          "buyer_doubt_solved": "Visually explains the exact 4-step order: Oil -> Shampoo -> Conditioner -> Serum",
+          "alt_text": "Four bottles of the Hanovia Complete Hair Care Kit lined up on a bathroom counter"
+        },
+        {
+          "order": 4,
+          "shot_role": "overhead_flatlay",
+          "is_primary_hero": false,
+          "url": "https://iili.io/LjUtg9gY.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Overhead ritual flatlay with hammered brass oil bowl and silicone scalp brush",
+          "buyer_doubt_solved": "Bridges traditional Indian champi with modern clinical scalp care",
+          "alt_text": "Overhead flatlay of Hanovia Complete Hair Care Kit with brass bowl and scalp massager"
+        },
+        {
+          "order": 5,
+          "shot_role": "lifestyle_context",
+          "is_primary_hero": false,
+          "url": "https://iili.io/79ixRnU3.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Smiling Indian woman reaching for the 4-bottle vanity tray in morning light",
+          "buyer_doubt_solved": "Brings warm, aspirational Indian household relatability to the bundle",
+          "alt_text": "Indian woman reaching for the Hanovia Complete Hair Care Kit on a bathroom tray"
+        }
+      ],
+      "original_images": [],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SUN-002",
+            "slug": "hybrid-sunscreen-spf50",
+            "recommended_clean_slug": "hybrid-sunscreen-spf50",
+            "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 679,
+            "pairing_reason": "Add daily SPF 50 protection alongside your complete hair regimen"
+          },
+          {
+            "sku": "HNV-SKN-009",
+            "slug": "vitamin-c-face-wash",
+            "recommended_clean_slug": "vitamin-c-face-wash",
+            "name": "Hanovia Vitamin C Face Wash",
+            "selling_price_inr": 579,
+            "pairing_reason": "Easy daily face cleanse add-on to qualify for Free Prepaid Shipping"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "Matching 5-step complete skincare routine"
+          },
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "Complete 4-step evening and daytime skin renewal kit"
+          },
+          {
+            "sku": "HNV-HAR-006",
+            "slug": "hair-growth-serum",
+            "recommended_clean_slug": "hair-growth-serum",
+            "name": "Hanovia Advance Hair Regrowth Serum",
+            "selling_price_inr": 1263,
+            "recommendation_reason": "Refill your daily regrowth spray anytime individually"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Nandini Rao",
+          "city": "Bengaluru",
+          "rating": 5,
+          "date": "2026-11-23",
+          "title": "Saved me from mixing random brands",
+          "body": "Instead of guessing which shampoo works with which serum, I got the full 4-step kit. Two months in, hair fall is down by half and my scalp feels clean and calm.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Abhishek & Ritu Verma",
+          "city": "Delhi",
+          "rating": 5,
+          "date": "2026-12-06",
+          "title": "Whole family uses it—worth every rupee",
+          "body": "Me and my wife both share the oil, shampoo, and serum. Full-size 200ml bottles last a long time and the unboxing felt genuinely premium.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Complete Hair Care Kit (4-Piece Kit (660ml total: 200ml Oil + 200ml Shampoo + 200ml Conditioner + 60ml Regrowth Serum)) | Hanovia Official",
+        "meta_description": "Shop Complete Hair Care Kit at ₹3,372 (inclusive of all taxes). End-to-end 4-step root-to-tip Indian hair system combining Ayurvedic champi, scalp clarity, frizz control, and daily regrowth support.",
+        "keywords": [
+          "Complete Hair Care Kit",
+          "Hanovia Kits",
+          "Hair Fall",
+          "Dandruff",
+          "Frizz & Dryness",
+          "Thinning Roots",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site has 0 dedicated kit photos (renders component thumbnails only); generated 5-shot kit gallery provides hero, unboxing, counter lineup, flatlay, and lifestyle shots.",
+        "Kit price (₹3,372) equals the exact sum of the 4 individual items (₹673 + ₹763 + ₹673 + ₹1,263); position on routine completeness and gifting rather than fake % discount claims."
+      ],
+      "priceAmount": 3372,
+      "priceCurrency": "INR",
+      "title": "Complete Hair Care Kit",
+      "imageUrl": "https://iili.io/wWDPvyFb.png",
+      "images": [
+        "https://iili.io/wWDPvyFb.png",
+        "https://iili.io/Sh3iVzDT.png",
+        "https://iili.io/2mAzLU3F.png",
+        "https://iili.io/LjUtg9gY.png",
+        "https://iili.io/79ixRnU3.png"
+      ],
+      "price": 3372,
+      "handle": "complete-hair-care-kit",
+      "variants": [
+        {
+          "id": "HNV-KIT-013",
+          "sku": "HNV-KIT-013",
+          "title": "4-Piece Kit",
+          "priceAmount": 3372,
+          "priceCurrency": "INR",
+          "price": 3372,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/wWDPvyFb.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-KIT-014",
+      "slug": "pigmentation-uneven-skin-tone-care-kit",
+      "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+      "name": "Pigmentation & Uneven Skin Tone Care Kit",
+      "raw_live_name": "Pigmentation & Uneven Skin Tone Care Kit",
+      "product_page_url": "https://hanoviaofficial.com/#/p/pigmentation-uneven-skin-tone-care-kit",
+      "item_type": "kit",
+      "category": "Kits",
+      "selling_price_inr": 4363,
+      "formatted_price": "₹4,363",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "5-Piece Kit (100ml Cleanser + 100ml Face Wash + 30ml Dark Spot Serum + 50g PDRN Cream + 50g Hybrid SPF)",
+      "short_positioning_tagline": "Our most comprehensive 5-piece brightening and glass-skin system—cleanse, treat dark spots, seal barrier, and shield from UV daily.",
+      "description": "5 Hanovia products in one kit: Vitamin C Face Serum, PDRN Pink Collagen Capsule Cream, Glutathione Face Cleanser, Hybrid Sunscreen SPF 50 PA++++, Vitamin C Face Wash.",
+      "benefits": [
+        "Vitamin C Face Serum — For acne and open pores",
+        "PDRN Pink Collagen Capsule Cream — Deep hydration",
+        "Glutathione Face Cleanser — Cleanses",
+        "Hybrid Sunscreen SPF 50 PA++++ — SPF 50 PA++++",
+        "Vitamin C Face Wash — Deeply cleanses"
+      ],
+      "ingredients": "Hanovia Face Serum For Pigmentation & Dark Spot: Vitamin C, Niacinamide, Hyaluronic Acid,Tranexamic,4-N-Butyresorcinol,Alpha Arbutin And Tyrostat | PDRN Pink Collagen Capsule Cream: PDRN, Marine Collagen, Niacinamide, Hyaluronic Acid, Centella Asiatica, Sakura Extract | Hanovia Glutathione Face Cleanser: Glutathione, Vitamin C, Hyaluronic Acid, Aloe Vera Gel, Green Tea Extract | Hanovia Hybrid Sunscreen SPF 50 PA++++: Chemical & mineral UV filters | Hanovia Vitamin C Face Wash: Vitamin C",
+      "how_to_use": "Vitamin C Face Serum:\nApply as directed on clean skin.\n\nPDRN Pink Collagen Capsule Cream:\nApply to cleansed skin as directed.\n\nGlutathione Face Cleanser:\nMassage onto damp skin and rinse. Use as directed on the product.\n\nHybrid Sunscreen SPF 50 PA++++:\nApply generously before sun exposure and reapply as directed.\n\nVitamin C Face Wash:\nMassage onto wet face and rinse. Use as directed on the product.",
+      "routine_slot": "Complete AM & PM Brightening Regimen",
+      "target_concerns": [
+        "Stubborn Pigmentation",
+        "Sun Tanning",
+        "Post-Acne Dark Spots",
+        "Dull Uneven Tone"
+      ],
+      "suitable_for": "Anyone serious about fading dark spots and uneven tone with a complete AM/PM routine.",
+      "kit_contents": [
+        {
+          "sku": "HNV-SKN-005",
+          "slug": "dark-spot-face-serum",
+          "recommended_clean_slug": "dark-spot-face-serum",
+          "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+          "qty": 1,
+          "individual_price_inr": 1127,
+          "net_quantity": "30ml"
+        },
+        {
+          "sku": "HNV-SKN-007",
+          "slug": "pdrn-pink-collagen-cream",
+          "recommended_clean_slug": "pdrn-pink-collagen-cream",
+          "name": "PDRN Pink Collagen Capsule Cream",
+          "qty": 1,
+          "individual_price_inr": 1399,
+          "net_quantity": "50g (jar prints 55gm)"
+        },
+        {
+          "sku": "HNV-SKN-008",
+          "slug": "glutathione-face-cleanser",
+          "recommended_clean_slug": "glutathione-face-cleanser",
+          "name": "Hanovia Glutathione Face Cleanser",
+          "qty": 1,
+          "individual_price_inr": 579,
+          "net_quantity": "100ml"
+        },
+        {
+          "sku": "HNV-SUN-002",
+          "slug": "hybrid-sunscreen-spf50",
+          "recommended_clean_slug": "hybrid-sunscreen-spf50",
+          "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+          "qty": 1,
+          "individual_price_inr": 679,
+          "net_quantity": "50g"
+        },
+        {
+          "sku": "HNV-SKN-009",
+          "slug": "vitamin-c-face-wash",
+          "recommended_clean_slug": "vitamin-c-face-wash",
+          "name": "Hanovia Vitamin C Face Wash",
+          "qty": 1,
+          "individual_price_inr": 579,
+          "net_quantity": "100ml"
+        }
+      ],
+      "kit_component_sum_inr": 4363,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/NJVwzxgM.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "5-piece travertine pyramid hero displaying all five full-size products",
+          "buyer_doubt_solved": "Makes the ₹4,363 five-piece investment look substantial, organized, and luxury-grade",
+          "alt_text": "Hanovia 5-piece Pigmentation & Uneven Skin Tone Care Kit arranged on travertine blocks"
+        },
+        {
+          "order": 2,
+          "shot_role": "unboxing_gift",
+          "is_primary_hero": false,
+          "url": "https://iili.io/S857GfG4.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Champagne-satin lined rigid luxury gift box unboxing",
+          "buyer_doubt_solved": "Showcases bridal/festive gifting prestige and high perceived value",
+          "alt_text": "Hanovia 5-piece Pigmentation Care Kit nestled in a champagne satin luxury gift box"
+        },
+        {
+          "order": 3,
+          "shot_role": "routine_lineup",
+          "is_primary_hero": false,
+          "url": "https://iili.io/zhXiNbNG.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit bedroom vanity displaying the complete AM-to-PM 5-step lineup",
+          "buyer_doubt_solved": "Helps buyers visualize how all 5 steps fit cleanly on a real dressing table",
+          "alt_text": "All 5 products of the Hanovia Pigmentation Care Kit arranged on a sunlit vanity"
+        },
+        {
+          "order": 4,
+          "shot_role": "overhead_flatlay",
+          "is_primary_hero": false,
+          "url": "https://iili.io/kScsj9ZA.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Overhead 5-product editorial flatlay with tiny texture swatches beside each item",
+          "buyer_doubt_solved": "Proves every texture inside the box—from pearl cleanser and pink capsules to invisible SPF",
+          "alt_text": "Overhead flatlay of Hanovia 5-piece Pigmentation Kit with texture swatches"
+        },
+        {
+          "order": 5,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/ZHy7h2XZ.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Radiant Indian woman smiling at her vanity with the 5-piece kit",
+          "buyer_doubt_solved": "Connects the routine directly to clear, glowing, even-toned Indian skin",
+          "alt_text": "Radiant Indian woman at her sunlit vanity with the Hanovia Pigmentation Care Kit"
+        }
+      ],
+      "original_images": [],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "pairing_reason": "Add tinted SPF 50 to cross ₹4,999 Free Prepaid Shipping and get instant sheer coverage"
+          },
+          {
+            "sku": "HNV-HAR-010",
+            "slug": "jadibuti-hair-oil",
+            "recommended_clean_slug": "jadibuti-hair-oil",
+            "name": "Hanovia Jadibuti Hair Oil",
+            "selling_price_inr": 673,
+            "pairing_reason": "Add weekend hair nourishment to cross the ₹4,999 Free Shipping threshold"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-016",
+            "slug": "anti-aging-kit",
+            "recommended_clean_slug": "anti-aging-kit",
+            "name": "Anti-Aging Care Kit",
+            "selling_price_inr": 3836,
+            "recommendation_reason": "4-step firming and fine-line focused alternative kit"
+          },
+          {
+            "sku": "HNV-KIT-015",
+            "slug": "acne-care-kit",
+            "recommended_clean_slug": "acne-care-kit",
+            "name": "Acne Care Kit",
+            "selling_price_inr": 2385,
+            "recommendation_reason": "3-step blemish and pore control kit"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "recommendation_reason": "Star treatment serum available individually for refills"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Dr. Pallavi Deshmukh",
+          "city": "Pune",
+          "rating": 5,
+          "date": "2026-11-25",
+          "title": "Proper complete AM/PM routine—no missing steps",
+          "body": "Most people buy a dark spot serum and skip sunscreen, then wonder why pigmentation stays. Having the cleansers, serum, PDRN cream, and SPF 50 together kept me consistent and my tan cleared up fast.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Simran Kaur",
+          "city": "Chandigarh",
+          "rating": 5,
+          "date": "2026-12-08",
+          "title": "Used it as my pre-wedding skincare kit",
+          "body": "Started 6 weeks before my sister's wedding. Skin looked noticeably brighter and makeup sat so smoothly on top. Everything arrived packed safely.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Pigmentation & Uneven Skin Tone Care Kit (5-Piece Kit (100ml Cleanser + 100ml Face Wash + 30ml Dark Spot Serum + 50g PDRN Cream + 50g Hybrid SPF)) | Hanovia Official",
+        "meta_description": "Shop Pigmentation & Uneven Skin Tone Care Kit at ₹4,363 (inclusive of all taxes). Our most comprehensive 5-piece brightening and glass-skin system—cleanse, treat dark spots, seal barrier, and shield from UV daily.",
+        "keywords": [
+          "Pigmentation & Uneven Skin Tone Care Kit",
+          "Hanovia Kits",
+          "Stubborn Pigmentation",
+          "Sun Tanning",
+          "Post-Acne Dark Spots",
+          "Dull Uneven Tone",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site has 0 dedicated kit photos; generated 5-shot kit gallery provides hero, unboxing, vanity lineup, texture flatlay, and lifestyle shots.",
+        "Kit price (₹4,363) equals the exact sum of the 5 included items (₹1,127 + ₹1,399 + ₹579 + ₹679 + ₹579)."
+      ],
+      "priceAmount": 4363,
+      "priceCurrency": "INR",
+      "title": "Pigmentation & Uneven Skin Tone Care Kit",
+      "imageUrl": "https://iili.io/NJVwzxgM.png",
+      "images": [
+        "https://iili.io/NJVwzxgM.png",
+        "https://iili.io/S857GfG4.png",
+        "https://iili.io/zhXiNbNG.png",
+        "https://iili.io/kScsj9ZA.png",
+        "https://iili.io/ZHy7h2XZ.png"
+      ],
+      "price": 4363,
+      "handle": "pigmentation-uneven-skin-tone-care-kit",
+      "variants": [
+        {
+          "id": "HNV-KIT-014",
+          "sku": "HNV-KIT-014",
+          "title": "5-Piece Kit",
+          "priceAmount": 4363,
+          "priceCurrency": "INR",
+          "price": 4363,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/NJVwzxgM.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-KIT-015",
+      "slug": "acne-care-kit",
+      "recommended_clean_slug": "acne-care-kit",
+      "name": "Acne Care Kit",
+      "raw_live_name": "Acne Care Kit",
+      "product_page_url": "https://hanoviaofficial.com/#/p/acne-care-kit",
+      "item_type": "kit",
+      "category": "Kits",
+      "selling_price_inr": 2385,
+      "formatted_price": "₹2,385",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "3-Piece Kit (100ml Vitamin C Face Wash + 30ml Acne & Pores Serum + 50g Hybrid SPF 50)",
+      "short_positioning_tagline": "No-nonsense 3-step Indian acne routine—deep cleanse, targeted pore-clarifying serum, and zero-oil SPF 50 protection.",
+      "description": "3 Hanovia products in one kit: Glutathione Face Cleanser, Glow Face Serum (Green – Pore Minimizing), Hybrid Sunscreen SPF 50 PA++++.",
+      "benefits": [
+        "Glutathione Face Cleanser — Cleanses",
+        "Glow Face Serum (Green – Pore Minimizing) — Helps reduce the appearance of dark spots and pigmentation",
+        "Hybrid Sunscreen SPF 50 PA++++ — SPF 50 PA++++"
+      ],
+      "ingredients": "Hanovia Acne & Pores Face Serum: Cica Extract\nNiacinamide\nSalicylic Acid\nHyaluronic Acid\nAlPHA ARBUTIN \nHYALURONIC ACID\nSYMCACARE | Hanovia Hybrid Sunscreen SPF 50 PA++++: Chemical & mineral UV filters | Hanovia Vitamin C Face Wash: Vitamin C",
+      "how_to_use": "Glutathione Face Cleanser:\nMassage onto damp skin and rinse. Use as directed on the product.\n\nGlow Face Serum (Green – Pore Minimizing):\nApply as directed on clean skin.\n\nHybrid Sunscreen SPF 50 PA++++:\nApply generously before sun exposure and reapply as directed.",
+      "routine_slot": "Simple 3-Step AM & PM Clear-Skin Routine (Cleanse -> Treat -> Protect)",
+      "target_concerns": [
+        "Active Acne",
+        "Oily T-Zone",
+        "Clogged Pores",
+        "Post-Pimple Marks"
+      ],
+      "suitable_for": "Teens, college students, and working adults with oily or breakout-prone skin.",
+      "kit_contents": [
+        {
+          "sku": "HNV-SKN-004",
+          "slug": "acne care",
+          "recommended_clean_slug": "acne-pores-face-serum",
+          "name": "Hanovia Acne & Pores Face Serum",
+          "qty": 1,
+          "individual_price_inr": 1127,
+          "net_quantity": "30ml"
+        },
+        {
+          "sku": "HNV-SUN-002",
+          "slug": "hybrid-sunscreen-spf50",
+          "recommended_clean_slug": "hybrid-sunscreen-spf50",
+          "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+          "qty": 1,
+          "individual_price_inr": 679,
+          "net_quantity": "50g"
+        },
+        {
+          "sku": "HNV-SKN-009",
+          "slug": "vitamin-c-face-wash",
+          "recommended_clean_slug": "vitamin-c-face-wash",
+          "name": "Hanovia Vitamin C Face Wash",
+          "qty": 1,
+          "individual_price_inr": 579,
+          "net_quantity": "100ml"
+        }
+      ],
+      "kit_component_sum_inr": 2385,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/QEKDBFrF.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "3-piece pale limestone hero with fresh dewy tea tree accents",
+          "buyer_doubt_solved": "Clean, clinical, calming first impression for breakout-prone buyers",
+          "alt_text": "Hanovia 3-piece Acne Care Kit arranged on pale limestone with dewy botanical leaves"
+        },
+        {
+          "order": 2,
+          "shot_role": "unboxing_gift",
+          "is_primary_hero": false,
+          "url": "https://iili.io/DCgyxQnL.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Cream rigid gift box unboxing showcasing all 3 full-size clear-skin essentials",
+          "buyer_doubt_solved": "Shows neat, trustworthy D2C packaging that makes ₹2,385 feel high-value",
+          "alt_text": "Hanovia 3-piece Acne Care Kit inside an open cream rigid presentation box"
+        },
+        {
+          "order": 3,
+          "shot_role": "routine_lineup",
+          "is_primary_hero": false,
+          "url": "https://iili.io/Jxj1Yoij.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "3-step marble bathroom sink lineup (Wash -> Serum -> SPF)",
+          "buyer_doubt_solved": "Simplifies skincare into 3 obvious daily steps so beginners stay consistent",
+          "alt_text": "Three products of the Hanovia Acne Care Kit lined up on a marble bathroom sink"
+        },
+        {
+          "order": 4,
+          "shot_role": "overhead_flatlay",
+          "is_primary_hero": false,
+          "url": "https://iili.io/DSBBmMQy.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Overhead clean-skin flatlay with minimalist compact mirror and sage towel",
+          "buyer_doubt_solved": "Editorial flatlay built for mobile carousels and social-proof banners",
+          "alt_text": "Overhead flatlay of Hanovia Acne Care Kit with a compact mirror and sage towel"
+        },
+        {
+          "order": 5,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/HiHWHNPb.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Young Indian man with clear, balanced skin smiling in a sunlit bathroom mirror",
+          "buyer_doubt_solved": "Reinforces unisex appeal and real, achievable clear-skin confidence",
+          "alt_text": "Young Indian man with clear skin in a sunlit bathroom with the Hanovia Acne Care Kit"
+        }
+      ],
+      "original_images": [],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-011",
+            "slug": "anti-dandruff-shampoo",
+            "recommended_clean_slug": "anti-dandruff-shampoo",
+            "name": "Hanovia Anti-Dandruff & Scalp Balance Shampoo",
+            "selling_price_inr": 673,
+            "pairing_reason": "Controlling scalp dandruff often helps clear stubborn forehead acne"
+          },
+          {
+            "sku": "HNV-SKN-005",
+            "slug": "dark-spot-face-serum",
+            "recommended_clean_slug": "dark-spot-face-serum",
+            "name": "Hanovia Face Serum For Pigmentation & Dark Spot",
+            "selling_price_inr": 1127,
+            "pairing_reason": "Add later to fade older post-acne pigmentation marks"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "Upgrade to 5-step brightening once active breakouts calm down"
+          },
+          {
+            "sku": "HNV-SKN-004",
+            "slug": "acne care",
+            "recommended_clean_slug": "acne-pores-face-serum",
+            "name": "Hanovia Acne & Pores Face Serum",
+            "selling_price_inr": 1127,
+            "recommendation_reason": "Refill the Acne & Pores Serum individually"
+          },
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "recommendation_reason": "Sheer tinted SPF option to softly blur redness"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Aditya Sharma",
+          "city": "Jaipur",
+          "rating": 5,
+          "date": "2026-11-24",
+          "title": "Simple 3 steps I actually stick to",
+          "body": "I'm lazy with 7-step routines. Wash, serum at night, sunscreen in the morning—that's it. Active pimples settled down in 2 weeks and none of the three products feel sticky.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Kritika Verma",
+          "city": "Lucknow",
+          "rating": 5,
+          "date": "2026-12-07",
+          "title": "Sunscreen didn't trigger new breakouts",
+          "body": "Usually acne kits have heavy sunscreens that ruin all the progress. The hybrid SPF in this kit is super light and kept my healing marks from darkening.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Acne Care Kit (3-Piece Kit (100ml Vitamin C Face Wash + 30ml Acne & Pores Serum + 50g Hybrid SPF 50)) | Hanovia Official",
+        "meta_description": "Shop Acne Care Kit at ₹2,385 (inclusive of all taxes). No-nonsense 3-step Indian acne routine—deep cleanse, targeted pore-clarifying serum, and zero-oil SPF 50 protection.",
+        "keywords": [
+          "Acne Care Kit",
+          "Hanovia Kits",
+          "Active Acne",
+          "Oily T-Zone",
+          "Clogged Pores",
+          "Post-Pimple Marks",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site has 0 dedicated kit photos; generated 5-shot kit gallery provides hero, unboxing, sink lineup, flatlay, and lifestyle shots.",
+        "Kit price (₹2,385) equals the exact sum of the 3 included items (₹1,127 + ₹679 + ₹579)."
+      ],
+      "priceAmount": 2385,
+      "priceCurrency": "INR",
+      "title": "Acne Care Kit",
+      "imageUrl": "https://iili.io/QEKDBFrF.png",
+      "images": [
+        "https://iili.io/QEKDBFrF.png",
+        "https://iili.io/DCgyxQnL.png",
+        "https://iili.io/Jxj1Yoij.png",
+        "https://iili.io/DSBBmMQy.png",
+        "https://iili.io/HiHWHNPb.png"
+      ],
+      "price": 2385,
+      "handle": "acne-care-kit",
+      "variants": [
+        {
+          "id": "HNV-KIT-015",
+          "sku": "HNV-KIT-015",
+          "title": "3-Piece Kit",
+          "priceAmount": 2385,
+          "priceCurrency": "INR",
+          "price": 2385,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/QEKDBFrF.png"
+        }
+      ]
+    },
+    {
+      "sku": "HNV-KIT-016",
+      "slug": "anti-aging-kit",
+      "recommended_clean_slug": "anti-aging-kit",
+      "name": "Anti-Aging Care Kit",
+      "raw_live_name": "Anti Aging Kit",
+      "product_page_url": "https://hanoviaofficial.com/#/p/anti-aging-kit",
+      "item_type": "kit",
+      "category": "Kits",
+      "selling_price_inr": 3836,
+      "formatted_price": "₹3,836",
+      "currency": "INR",
+      "tax_inclusive": true,
+      "net_quantity": "4-Piece Kit (100ml Vitamin C Face Wash + 30ml Anti-Aging Serum + 50g PDRN Pink Collagen Cream + 50g Hybrid SPF 50)",
+      "short_positioning_tagline": "Complete 4-step Korean-inspired firming and glass-skin kit designed to smooth fine lines, restore bounce, and prevent UV aging.",
+      "description": "4 Hanovia products in one kit: Vitamin C Face Wash, PDRN Pink Collagen Capsule Cream, Hybrid Sunscreen SPF 50 PA++++, Anti Aging Face Serum.",
+      "benefits": [
+        "Vitamin C Face Wash — Deeply cleanses",
+        "PDRN Pink Collagen Capsule Cream — Deep hydration",
+        "Hybrid Sunscreen SPF 50 PA++++ — SPF 50 PA++++",
+        "Anti Aging Face Serum — Helps reduce the appearance of fine lines and wrinkles"
+      ],
+      "ingredients": "Hanovia Vitamin C Face Wash: Vitamin C | PDRN Pink Collagen Capsule Cream: PDRN, Marine Collagen, Niacinamide, Hyaluronic Acid, Centella Asiatica, Sakura Extract | Hanovia Hybrid Sunscreen SPF 50 PA++++: Chemical & mineral UV filters | Hanovia Anti-Aging Face Serum: Kojic Acid, Betaine, Retinol, Hyaluronic Acid, Ectoin",
+      "how_to_use": "Vitamin C Face Wash:\nMassage onto wet face and rinse. Use as directed on the product.\n\nPDRN Pink Collagen Capsule Cream:\nApply to cleansed skin as directed.\n\nHybrid Sunscreen SPF 50 PA++++:\nApply generously before sun exposure and reapply as directed.\n\nAnti Aging Face Serum:\nUse as directed on clean skin. Follow product instructions when using retinol.",
+      "routine_slot": "Complete AM & PM Renewal Regimen (Cleanse -> Repair Serum -> Collagen Cream -> Daily SPF)",
+      "target_concerns": [
+        "Fine Lines",
+        "Loss of Elasticity",
+        "Dryness",
+        "Photo-Aging"
+      ],
+      "suitable_for": "Men and women 25+ investing in preventive or corrective daily anti-aging care.",
+      "kit_contents": [
+        {
+          "sku": "HNV-SKN-009",
+          "slug": "vitamin-c-face-wash",
+          "recommended_clean_slug": "vitamin-c-face-wash",
+          "name": "Hanovia Vitamin C Face Wash",
+          "qty": 1,
+          "individual_price_inr": 579,
+          "net_quantity": "100ml"
+        },
+        {
+          "sku": "HNV-SKN-007",
+          "slug": "pdrn-pink-collagen-cream",
+          "recommended_clean_slug": "pdrn-pink-collagen-cream",
+          "name": "PDRN Pink Collagen Capsule Cream",
+          "qty": 1,
+          "individual_price_inr": 1399,
+          "net_quantity": "50g (jar prints 55gm)"
+        },
+        {
+          "sku": "HNV-SUN-002",
+          "slug": "hybrid-sunscreen-spf50",
+          "recommended_clean_slug": "hybrid-sunscreen-spf50",
+          "name": "Hanovia Hybrid Sunscreen SPF 50 PA++++",
+          "qty": 1,
+          "individual_price_inr": 679,
+          "net_quantity": "50g"
+        },
+        {
+          "sku": "HNV-SKN-003",
+          "slug": "anti-aging-face-serum",
+          "recommended_clean_slug": "anti-aging-face-serum",
+          "name": "Hanovia Anti-Aging Face Serum",
+          "qty": 1,
+          "individual_price_inr": 1179,
+          "net_quantity": "30ml"
+        }
+      ],
+      "kit_component_sum_inr": 3836,
+      "generated_images": [
+        {
+          "order": 1,
+          "shot_role": "hero_studio",
+          "is_primary_hero": true,
+          "url": "https://iili.io/zzz8pW4Z.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "4-piece sculptural travertine and dark slate hero",
+          "buyer_doubt_solved": "Creates prestige department-store authority at an accessible ₹3,836 Indian D2C price",
+          "alt_text": "Hanovia 4-piece Anti-Aging Care Kit arranged on sculptural travertine and slate blocks"
+        },
+        {
+          "order": 2,
+          "shot_role": "unboxing_gift",
+          "is_primary_hero": false,
+          "url": "https://iili.io/yEnYuycx.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Champagne-satin luxury rigid gift box unboxing with all 4 items",
+          "buyer_doubt_solved": "Makes the kit an unmistakable gift choice for birthdays, anniversaries, or Mother's Day",
+          "alt_text": "Hanovia 4-piece Anti-Aging Kit inside a champagne-satin luxury gift box"
+        },
+        {
+          "order": 3,
+          "shot_role": "routine_lineup",
+          "is_primary_hero": false,
+          "url": "https://iili.io/sUTeRb9g.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Sunlit AM-to-PM dressing table lineup beside a jade gua sha tool",
+          "buyer_doubt_solved": "Shows effortless morning-and-night workflow on a real Indian vanity",
+          "alt_text": "Four products of the Hanovia Anti-Aging Kit on a sunlit dressing table with jade gua sha"
+        },
+        {
+          "order": 4,
+          "shot_role": "overhead_flatlay",
+          "is_primary_hero": false,
+          "url": "https://iili.io/JumEsvob.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Overhead 4-piece editorial flatlay showcasing serum, pink capsules, gel wash, and SPF",
+          "buyer_doubt_solved": "Proves formula diversity and sensorial luxury inside every bottle/jar",
+          "alt_text": "Overhead flatlay of the Hanovia 4-piece Anti-Aging Kit showing product textures"
+        },
+        {
+          "order": 5,
+          "shot_role": "lifestyle_result",
+          "is_primary_hero": false,
+          "url": "https://iili.io/8PBDtgV5.png",
+          "aspect_ratio": "4:5",
+          "recommended_container_css": "aspect-[4/5] w-full object-cover object-center",
+          "creative_concept": "Early-30s Indian woman with radiant, firm, hydrated skin at her vanity",
+          "buyer_doubt_solved": "Aspirational, relatable proof of healthy aging and luminous skin",
+          "alt_text": "Indian woman in her early 30s with radiant skin at her vanity with the Hanovia Anti-Aging Kit"
+        }
+      ],
+      "original_images": [],
+      "cross_sell": {
+        "frequently_bought_together": [
+          {
+            "sku": "HNV-HAR-006",
+            "slug": "hair-growth-serum",
+            "recommended_clean_slug": "hair-growth-serum",
+            "name": "Hanovia Advance Hair Regrowth Serum",
+            "selling_price_inr": 1263,
+            "pairing_reason": "Add nightly scalp regrowth spray to cross ₹4,999 Free Prepaid Shipping"
+          },
+          {
+            "sku": "HNV-SUN-001",
+            "slug": "tinted-sunscreen-spf50",
+            "recommended_clean_slug": "tinted-sunscreen-spf50",
+            "name": "Hanovia Tinted Sunscreen SPF 50 PA++++",
+            "selling_price_inr": 889,
+            "pairing_reason": "Add sheer tinted SPF for effortless daytime radiance"
+          }
+        ],
+        "you_may_also_like": [
+          {
+            "sku": "HNV-KIT-014",
+            "slug": "pigmentation-uneven-skin-tone-care-kit",
+            "recommended_clean_slug": "pigmentation-uneven-skin-tone-care-kit",
+            "name": "Pigmentation & Uneven Skin Tone Care Kit",
+            "selling_price_inr": 4363,
+            "recommendation_reason": "5-step kit if uneven tone and dark spots are your primary concern"
+          },
+          {
+            "sku": "HNV-SKN-007",
+            "slug": "pdrn-pink-collagen-cream",
+            "recommended_clean_slug": "pdrn-pink-collagen-cream",
+            "name": "PDRN Pink Collagen Capsule Cream",
+            "selling_price_inr": 1399,
+            "recommendation_reason": "Refill the hero pink collagen cream anytime"
+          },
+          {
+            "sku": "HNV-SKN-003",
+            "slug": "anti-aging-face-serum",
+            "recommended_clean_slug": "anti-aging-face-serum",
+            "name": "Hanovia Anti-Aging Face Serum",
+            "selling_price_inr": 1179,
+            "recommendation_reason": "Refill the concentrated evening anti-aging serum"
+          }
+        ]
+      },
+      "sample_ui_reviews": [
+        {
+          "reviewer_name": "Anjali Deshpande",
+          "city": "Mumbai",
+          "rating": 5,
+          "date": "2026-11-26",
+          "title": "Finally a firming routine that isn't heavy",
+          "body": "Anti-aging creams in India usually feel like thick cold cream. The serum + pink collagen gel cream combo feels super breathable and my under-eye and forehead lines look much softer.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        },
+        {
+          "reviewer_name": "Rekha Nair",
+          "city": "Bengaluru",
+          "rating": 5,
+          "date": "2026-12-10",
+          "title": "Bought it for myself at 38—loving the glow",
+          "body": "All 4 products work really well together with zero pilling. The hybrid sunscreen in the morning finishes nicely under light makeup too.",
+          "verified_purchase_ui_badge": true,
+          "is_sample_placeholder": true
+        }
+      ],
+      "seo": {
+        "meta_title": "Anti-Aging Care Kit (4-Piece Kit (100ml Vitamin C Face Wash + 30ml Anti-Aging Serum + 50g PDRN Pink Collagen Cream + 50g Hybrid SPF 50)) | Hanovia Official",
+        "meta_description": "Shop Anti-Aging Care Kit at ₹3,836 (inclusive of all taxes). Complete 4-step Korean-inspired firming and glass-skin kit designed to smooth fine lines, restore bounce, and prevent UV aging.",
+        "keywords": [
+          "Anti-Aging Care Kit",
+          "Hanovia Kits",
+          "Fine Lines",
+          "Loss of Elasticity",
+          "Dryness",
+          "Photo-Aging",
+          "Korean-inspired skincare India"
+        ]
+      },
+      "live_site_audit_flags": [
+        "Live site has 0 dedicated kit photos; generated 5-shot kit gallery provides hero, unboxing, vanity lineup, texture flatlay, and lifestyle shots.",
+        "Kit price (₹3,836) equals the exact sum of the 4 included items (₹579 + ₹1,399 + ₹679 + ₹1,179)."
+      ],
+      "priceAmount": 3836,
+      "priceCurrency": "INR",
+      "title": "Anti-Aging Care Kit",
+      "imageUrl": "https://iili.io/zzz8pW4Z.png",
+      "images": [
+        "https://iili.io/zzz8pW4Z.png",
+        "https://iili.io/yEnYuycx.png",
+        "https://iili.io/sUTeRb9g.png",
+        "https://iili.io/JumEsvob.png",
+        "https://iili.io/8PBDtgV5.png"
+      ],
+      "price": 3836,
+      "handle": "anti-aging-kit",
+      "variants": [
+        {
+          "id": "HNV-KIT-016",
+          "sku": "HNV-KIT-016",
+          "title": "4-Piece Kit",
+          "priceAmount": 3836,
+          "priceCurrency": "INR",
+          "price": 3836,
+          "currency": "INR",
+          "available": true,
+          "imageUrl": "https://iili.io/zzz8pW4Z.png"
+        }
+      ]
+    }
+  ]
+}
